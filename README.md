@@ -16,6 +16,8 @@ It works with a model on your own PC (KoboldCpp) or any OpenAI-compatible servic
    (signing certificates cost money). Click **More info → Run anyway**.
 3. Worldkeeper updates itself: **Settings → Updates → Check for updates**.
 
+New here? The **[illustrated guide](docs/Worldkeeper-Guide.pdf)** walks you through everything.
+
 Needs Windows 10 or 11 (64-bit).
 
 ## What it does
@@ -128,8 +130,9 @@ Update now: it downloads the newest code with git, builds it and installs it).
 Built with Electron, React, TypeScript and SQLite (Node's built-in `node:sqlite`).
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how everything fits together.
 
-**Making a release** (for maintainers): push a version tag such as `v0.2.0`. GitHub builds the
-installer and puts it in a draft release; check it and press **Publish**.
+**Making a release** (for maintainers): on GitHub, Releases → **Draft a new release**, give it a
+new tag that is the version number (like `v0.2.0`) and press **Publish release**. GitHub then
+builds the installer and attaches it, with the guide, in about ten minutes.
 
 ## Troubleshooting
 

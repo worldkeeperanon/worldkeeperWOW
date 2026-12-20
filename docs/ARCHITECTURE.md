@@ -1716,10 +1716,12 @@ slowly lost track. Fixed in `promptBuilder.ts`, `memoryPicker.ts` and `context/`
 
 ## 39. Releases and the downloadable version
 
-The downloadable version is built by GitHub, not on anyone's PC: pushing a tag like `v0.2.0`
-runs `.github/workflows/release.yml` on a Windows machine at GitHub. It runs the tests, sets
-the version from the tag, builds with `WK_RELEASE=1` and uploads `Worldkeeper-Setup-<version>.exe`,
-its `.blockmap` and `latest.yml` to a draft release. A maintainer checks the draft and publishes it.
+The downloadable version is built by GitHub, not on anyone's PC: publishing a release on GitHub
+(with a tag like `v0.2.0`) runs `.github/workflows/release.yml` on a Windows machine at GitHub. It
+runs the tests, sets the version from the tag (a tag that isn't a version number stops it), builds
+with `WK_RELEASE=1` and attaches `Worldkeeper-Setup-<version>.exe`, its `.blockmap`, `latest.yml`
+and `docs/Worldkeeper-Guide.pdf` to the release. It can also be run by hand (Actions → Release →
+Run workflow) for an existing release's tag.
 
 `WK_RELEASE=1` bakes `__BUILD_CHANNEL__ = 'release'` into the app (`electron.vite.config.mts`), and
 the workflow passes the repository as electron-builder's publish setting, which writes
