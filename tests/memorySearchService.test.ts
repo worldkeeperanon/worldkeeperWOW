@@ -131,7 +131,9 @@ describe('memory search in a real universe', () => {
   it('never writes fingerprints into another universe', async () => {
     const repo = new MemoryRepository(() => universes.requireOpenDatabase())
     const memory = repo.worldMemory()
-    delayMs = 150
+    // Long enough that the other universe is surely open before the answer comes back,
+    // even on a slow machine.
+    delayMs = 3000
     const pending = search.relevance(memory, ['The blade.'])
     const other = await universes.create({ name: 'Other', description: '' })
     await universes.open(other.id)
