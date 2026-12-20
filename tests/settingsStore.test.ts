@@ -91,3 +91,20 @@ it('has bigger visual novel text by default and checks its ranges', async () => 
   await old.load()
   expect(old.get().interface.novelTextSize).toBe(130)
 })
+
+it('saves the new server types and rejects unknown ones', async () => {
+  const file = join(dir, 'server.json')
+  const store = new SettingsStore(file, fakeSecrets)
+  await store.load()
+  await store.update({ ai: { preset: 'ollama', baseUrl: 'http://localhost:11434/v1', model: 'llama3.1:8b' } })
+  const reloaded = new SettingsStore(file, fakeSecrets)
+  await reloaded.load()
+  expect(reloaded.get().ai.preset).toBe('ollama')
+  // @ts-expect-error checking what happens with a bad value
+  await expect(store.update({ ai: { preset: 'mystery' } })).rejects.toThrow(/Unknown server type/)
+
+  writeFileSync(file, JSON.stringify({ ai: { preset: 'mystery' } }))
+  const odd = new SettingsStore(file, fakeSecrets)
+  await odd.load()
+  expect(odd.get().ai.preset).toBe('openai-compatible')
+})

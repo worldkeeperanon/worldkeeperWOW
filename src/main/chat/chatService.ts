@@ -1,3 +1,4 @@
+import { needsModel } from '@shared/aiServers'
 import { helperReplyTokens } from '@shared/types'
 import type {
   ChapterSuggestion,
@@ -360,7 +361,7 @@ export class ChatService {
       throw new Error('This chat has no character for the AI to play.')
 
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible')
+    if (!ai.model && needsModel(ai.preset))
       throw new Error('Choose a model in Settings first.')
 
     const user = conversation.userName
@@ -413,7 +414,7 @@ export class ChatService {
     if (conversation.mode === 'character' && !conversation.character)
       throw new Error('This chat has no character for the AI to play.')
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const narrated = conversation.mode === 'narrator'
     const meta = conversation.messages.find((m) => m.id === req.messageId)?.generation ?? null
     const cutOff = meta?.stopped === true || meta?.finishReason === 'length' || looksCutOff(original.content)
@@ -465,7 +466,7 @@ export class ChatService {
   async impersonate(req: ImpersonateRequest, onText: (text: string) => void): Promise<string | null> {
     const conversation = this.repo.getConversation(req.conversationId)
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const user = conversation.userName
     const lastId = conversation.messages.at(-1)?.id ?? null
     const result = await this.runStream(
@@ -495,7 +496,7 @@ export class ChatService {
     const conversation = this.repo.getConversation(req.conversationId)
     if (conversation.mode !== 'narrator') throw new Error('Interludes are only for narrator chats.')
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const parentId = req.parentId ?? conversation.messages.at(-1)?.id ?? null
     if (!parentId) throw new Error('Start the story first: an interlude needs something to happen elsewhere.')
     const user = conversation.userName
@@ -540,7 +541,7 @@ export class ChatService {
     const universeId = this.universes.openUniverseId
     const conversation = this.repo.getConversation(req.conversationId)
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const last = conversation.messages.at(-1)
     if (!last) throw new Error('There is no story to write about yet.')
     const who = this.diaries.characterInfo(req.characterId, req.conversationId)
@@ -573,7 +574,7 @@ export class ChatService {
   async suggestChoices(req: { requestId: string; conversationId: string }): Promise<string[]> {
     const conversation = this.repo.getConversation(req.conversationId)
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const user = conversation.userName
     const lastId = conversation.messages.at(-1)?.id ?? null
     const result = await this.runStream(
@@ -606,7 +607,7 @@ export class ChatService {
     const universeId = this.universes.openUniverseId
     const conversation = this.repo.getConversation(req.conversationId)
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const last = conversation.messages.at(-1)
     if (!last) throw new Error('There is no story to recap yet.')
     const result = await this.runStream(
@@ -638,7 +639,7 @@ export class ChatService {
   async suggestChapter(req: { requestId: string; conversationId: string; endMessageId: string }): Promise<ChapterSuggestion | null> {
     const conversation = this.repo.getConversation(req.conversationId)
     const { ai } = this.settings.get()
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const end = conversation.messages.findIndex((m) => m.id === req.endMessageId)
     if (end < 0) throw new Error('That message is not on the version of the story on screen.')
     const upTo = conversation.messages.slice(0, end + 1)
@@ -811,7 +812,7 @@ export class ChatService {
     const universeId = this.universes.openUniverseId
     const universe = await this.universes.describeOpen()
     const { ai } = this.settings.get()
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const replyTokens = helperReplyTokens(ai, 1 / 2)
     const wanted = fieldsToDraft(current)
     const messages = buildDraftPrompt({

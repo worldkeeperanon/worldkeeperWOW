@@ -49,7 +49,7 @@ export interface UpdateUniverseInput {
   description: string
 }
 
-export type ApiPreset = 'openai-compatible' | 'koboldcpp'
+export type ApiPreset = 'koboldcpp' | 'ollama' | 'lmstudio' | 'textgen' | 'openrouter' | 'openai-compatible'
 
 export interface AiConnectionSettings {
   preset: ApiPreset

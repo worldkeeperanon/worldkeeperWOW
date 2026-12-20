@@ -7,7 +7,7 @@ world: a narrator tells the story, everyone in it can appear, and the app keeps 
 memory of characters, places, factions, relationships and events, so the AI doesn't forget what
 happened weeks ago. Nothing goes into memory without your OK.
 
-It works with a model on your own PC (KoboldCpp) or any OpenAI-compatible service.
+It works with a model on your own PC (KoboldCpp, Ollama, LM Studio, text-generation-webui) or an online service (OpenRouter, or anything OpenAI-compatible).
 
 ## Download
 
@@ -55,8 +55,26 @@ and double-click it. It updates itself the same way.
    **Save changes**.
 4. Create a universe, set up its **Narrator**, then start a **New story**.
 
-For OpenAI or another hosted service, choose **OpenAI-compatible** and enter its address,
-API key and model name instead. Keys are stored encrypted with Windows' own protection.
+### With Ollama
+
+1. Install **Ollama** and pull a model, for example `ollama pull llama3.1:8b`.
+2. Ollama keeps a short memory by default. For long stories, set the environment variable
+   `OLLAMA_CONTEXT_LENGTH` (for example `16384`) and restart Ollama.
+3. In **Settings**, choose **Ollama (local)** (address `http://localhost:11434/v1`), click
+   **Test connection**, then click your model's name to use it.
+4. Set **Context size** to the same number as `OLLAMA_CONTEXT_LENGTH` and **Save changes**.
+
+### Other servers
+
+| Server type | Address it fills in | Model name |
+| --- | --- | --- |
+| LM Studio (local) | `http://localhost:1234/v1` (turn on its local server) | optional |
+| text-generation-webui (local) | `http://127.0.0.1:5000/v1` (start it with `--api`) | optional |
+| OpenRouter (online) | `https://openrouter.ai/api/v1` + your API key | needed |
+| Other OpenAI-compatible | any server with the OpenAI chat API (vLLM, llama.cpp server, OpenAI...) | needed |
+
+**Test connection** lists the models a server offers; click one to use it. Keys are stored
+encrypted with your system's own protection.
 
 ### Memory: letting the AI remember your world
 
@@ -140,8 +158,11 @@ builds the installer and attaches it, with the guide, in about ten minutes.
 
 ## Troubleshooting
 
-- **"Could not reach the AI server":** make sure KoboldCpp is running and the address in
-  Settings matches the one KoboldCpp prints when it starts (usually port 5001), ending in `/v1`.
+- **"Could not reach the AI server":** make sure your server (KoboldCpp, Ollama, LM Studio...)
+  is running and the address in Settings matches the one it uses (KoboldCpp 5001, Ollama 11434,
+  LM Studio 1234), ending in `/v1`.
+- **"Choose a model in Settings first":** Ollama, OpenRouter and other online services need a
+  model name. Click **Test connection** and pick one from the list.
 - **"The AI did not answer with the expected JSON list of facts":** the model wrote something
   other than the requested format. Try again; if it keeps happening, use a larger or
   instruction-tuned model. Nothing is saved when this happens.

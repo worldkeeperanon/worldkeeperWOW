@@ -1,3 +1,4 @@
+import { needsModel } from '@shared/aiServers'
 import { helperReplyTokens } from '@shared/types'
 import type { ImageOwner, ImageUpload, LocationBackgrounds } from '@shared/types'
 import {
@@ -166,7 +167,7 @@ export class NovelAiService {
   private async askAi(messages: ChatMessage[], temperature: number): Promise<string | null> {
     if (this.tagWriter) throw new Error('The AI is already writing tags.')
     const { ai } = this.deps.settings.get()
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const controller = new AbortController()
     this.tagWriter = controller
     const timer = setTimeout(() => controller.abort(), 180_000)

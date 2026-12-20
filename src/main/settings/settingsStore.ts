@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { CHAT_LAYOUTS, REPLY_ALERTS, DEFAULT_HELPER_TOKENS, MEMORY_SEARCH_MODES, THEME_NAMES, IMAGE_PROVIDERS, type AppSettings, type SettingsUpdate } from '@shared/types'
+import { CHAT_LAYOUTS, REPLY_ALERTS, DEFAULT_HELPER_TOKENS, MEMORY_SEARCH_MODES, THEME_NAMES, IMAGE_PROVIDERS, type ApiPreset, type AppSettings, type SettingsUpdate } from '@shared/types'
 import {
   DEFAULT_NOVELAI_NEGATIVE,
   DEFAULT_NOVELAI_QUALITY,
@@ -15,6 +15,7 @@ import {
 } from '@shared/novelai'
 import { readJson, writeFileAtomic } from '../fileUtils'
 import { checkSamplers, DEFAULT_SAMPLERS, type SamplerSettings } from '@shared/samplers'
+import { AI_SERVERS } from '@shared/aiServers'
 
 /** Encrypts/decrypts the API key. In the app this uses Windows' built-in protection (DPAPI). */
 export interface SecretBox {
@@ -44,10 +45,9 @@ interface StoredSettings {
   novelai: Omit<AppSettings['novelai'], 'hasToken'> & { tokenEncrypted: string | null }
 }
 
-export const DEFAULT_BASE_URLS = {
-  'openai-compatible': 'https://api.openai.com/v1',
-  koboldcpp: 'http://localhost:5001/v1'
-} as const
+export const DEFAULT_BASE_URLS = Object.fromEntries(
+  Object.entries(AI_SERVERS).map(([preset, info]) => [preset, info.url])
+) as Record<ApiPreset, string>
 
 const DEFAULTS: StoredSettings = {
   ai: {
@@ -134,6 +134,7 @@ export class SettingsStore {
       } catch {
         this.data.ai.sampler = { ...DEFAULTS.ai.sampler }
       }
+      if (!(this.data.ai.preset in AI_SERVERS)) this.data.ai.preset = 'openai-compatible'
       if (typeof this.data.ai.guardUserLines !== 'boolean') this.data.ai.guardUserLines = true
       if (typeof this.data.ai.trimUnfinished !== 'boolean') this.data.ai.trimUnfinished = false
       if (!REPLY_ALERTS.includes(this.data.interface.replyAlert)) this.data.interface.replyAlert = DEFAULTS.interface.replyAlert
@@ -189,6 +190,7 @@ export class SettingsStore {
   async update(update: SettingsUpdate): Promise<AppSettings> {
     if (update.ai) {
       const { apiKey, ...rest } = update.ai
+      if (rest.preset !== undefined && !(rest.preset in AI_SERVERS)) throw new Error(`Unknown server type "${rest.preset}".`)
       checkRange('Temperature', rest.temperature, 0, 2)
       checkRange('Max reply length', rest.maxTokens, 16, 8192)
       checkRange('Context size', rest.contextTokens, 512, 1_000_000)

@@ -61,7 +61,7 @@ export function SamplerFields({ value, server, onChange }: Props) {
       <p className="hint">
         {SAMPLER_PRESET_INFO[value.preset].description}
         {value.preset !== 'server' && value.preset !== 'custom' && ' Picking it also sets the creativity slider, which you can still change.'}
-        {server !== 'koboldcpp' && value.preset !== 'server' && ' Your server type is OpenAI-compatible, so only top-p is sent.'}
+        {server !== 'koboldcpp' && value.preset !== 'server' && ' This server type only takes top-p, so the other dials are left out.'}
       </p>
       {value.preset !== 'server' && (
         <div className="sampler-dials">

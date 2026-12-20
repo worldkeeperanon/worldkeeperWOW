@@ -1,3 +1,4 @@
+import { needsModel } from '@shared/aiServers'
 import { helperReplyTokens } from '@shared/types'
 import type { MemoryScanEvent, MemoryScanResult, MemoryScanStatus } from '@shared/types'
 import type { UniverseManager } from '../universes/universeManager'
@@ -93,7 +94,7 @@ export class MemoryService {
     const universeId = this.universes.openUniverseId
     const conversation = this.chats.getConversation(conversationId)
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
 
     const visible: ScanMessage[] = conversation.messages.map((m) => ({
       id: m.id,
@@ -208,7 +209,7 @@ export class MemoryService {
     const universe = await this.universes.describeOpen()
     const conversation = this.chats.getConversation(conversationId)
     const ai = this.settings.get().ai
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const visible: ScanMessage[] = conversation.messages
       .filter((m) => m.role === 'user' || m.role === 'assistant')
       .map((m) => ({ id: m.id, role: m.role, content: m.content, speaker: m.speakerName }))

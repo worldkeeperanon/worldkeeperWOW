@@ -81,7 +81,7 @@ export function effectiveSamplers(s: SamplerSettings): Omit<SamplerSettings, 'pr
  * The extra fields for the request body. KoboldCpp gets its own names for every
  * dial; other servers only the standard top_p. 'server' sends nothing extra.
  */
-export function samplerFields(s: SamplerSettings, server: 'koboldcpp' | 'openai-compatible'): Record<string, unknown> {
+export function samplerFields(s: SamplerSettings, server: string): Record<string, unknown> {
   if (s.preset === 'server') return {}
   const v = effectiveSamplers(s)
   if (server !== 'koboldcpp') return v.topP < 1 ? { top_p: v.topP } : {}

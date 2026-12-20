@@ -1,3 +1,4 @@
+import { needsModel } from '@shared/aiServers'
 import { helperReplyTokens } from '@shared/types'
 import type { ContextEvent, ContextPhase, ContextStatus, ContextSummaryView } from '@shared/types'
 import type { UniverseManager } from '../universes/universeManager'
@@ -201,7 +202,7 @@ export class ContextService {
   private async runRollover(conversationId: string, run: Running): Promise<ContextSummaryView> {
     const universeId = this.universes.openUniverseId
     const { ai, context } = this.settings.get()
-    if (!ai.model && ai.preset === 'openai-compatible') throw new Error('Choose a model in Settings first.')
+    if (!ai.model && needsModel(ai.preset)) throw new Error('Choose a model in Settings first.')
     const automatic = run.automatic
     const checkStillValid = () => {
       if (run.controller.signal.aborted) throw new Cancelled()

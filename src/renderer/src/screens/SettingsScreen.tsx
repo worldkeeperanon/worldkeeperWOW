@@ -10,11 +10,8 @@ import { BackupsPanel } from '../components/BackupsPanel'
 import { SamplerFields } from '../components/SamplerFields'
 import { NovelAiSettingsPanel } from '../components/NovelAiSettingsPanel'
 import { ReadingSettingsPanel } from '../components/ReadingSettingsPanel'
+import { AI_SERVER_ORDER, AI_SERVERS, aiServer } from '@shared/aiServers'
 
-const PRESET_URLS: Record<ApiPreset, string> = {
-  'openai-compatible': 'https://api.openai.com/v1',
-  koboldcpp: 'http://localhost:5001/v1'
-}
 
 interface SettingsProps {
   onSaved: (settings: AppSettings) => void
@@ -136,7 +133,7 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
       <section className="panel">
         <h2 className="panel-title">AI connection</h2>
         <p className="muted small">
-          Any OpenAI-compatible server works, including KoboldCpp running on this computer.
+          Works with KoboldCpp, Ollama, LM Studio, text-generation-webui, OpenRouter, or any other server that speaks the OpenAI chat API.
         </p>
         <label className="field">
           <span className="field-label">Server type</span>
@@ -145,12 +142,16 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
             value={settings.ai.preset}
             onChange={(e) => {
               const preset = e.target.value as ApiPreset
-              update((s) => ({ ...s, ai: { ...s.ai, preset, baseUrl: PRESET_URLS[preset] } }))
+              update((s) => ({ ...s, ai: { ...s.ai, preset, baseUrl: AI_SERVERS[preset].url } }))
             }}
           >
-            <option value="koboldcpp">KoboldCpp (local)</option>
-            <option value="openai-compatible">OpenAI-compatible</option>
+            {AI_SERVER_ORDER.map((p) => (
+              <option key={p} value={p}>
+                {AI_SERVERS[p].label}
+              </option>
+            ))}
           </select>
+          {aiServer(settings.ai.preset).note && <span className="hint">{aiServer(settings.ai.preset).note}</span>}
         </label>
         <label className="field">
           <span className="field-label">Base URL</span>
@@ -165,7 +166,7 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
           <input
             className="input"
             value={settings.ai.model}
-            placeholder={settings.ai.preset === 'koboldcpp' ? 'Optional for KoboldCpp' : 'e.g. gpt-4o-mini'}
+            placeholder={aiServer(settings.ai.preset).modelHint}
             onChange={(e) => update((s) => ({ ...s, ai: { ...s.ai, model: e.target.value } }))}
           />
         </label>
@@ -176,7 +177,7 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
               className="input"
               type="password"
               value={apiKey}
-              placeholder={settings.ai.hasApiKey ? '•••••••• (saved, type to replace)' : 'Not needed for KoboldCpp'}
+              placeholder={settings.ai.hasApiKey ? '•••••••• (saved, type to replace)' : aiServer(settings.ai.preset).keyHint}
               onChange={(e) => setApiKey(e.target.value)}
             />
             {settings.ai.hasApiKey && (
@@ -185,7 +186,7 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
               </button>
             )}
           </div>
-          <span className="hint">Stored encrypted with Windows' own protection, never in plain text.</span>
+          <span className="hint">Stored encrypted with your system's own protection, never in plain text.</span>
         </label>
         <div className="row">
           <button className="button" onClick={test} disabled={testing}>

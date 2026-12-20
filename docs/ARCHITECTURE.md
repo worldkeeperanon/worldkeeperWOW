@@ -222,7 +222,7 @@ The AI request is made by the **main process**, not the UI. That keeps the API k
 UI entirely, and avoids browser security rules (CORS) that would block calls to KoboldCpp.
 
 `/v1/chat/completions` is the standard OpenAI chat format. KoboldCpp, LM Studio, Ollama,
-OpenRouter and OpenAI itself all understand it, so one code path serves them all. KoboldCpp
+OpenRouter and OpenAI itself all understand it, so one code path serves them all. Settings offers each as a server type (`shared/aiServers.ts`: address, whether a model name is needed, tips); only KoboldCpp gets the extra sampler dials. KoboldCpp
 applies the right chat template for the loaded model itself.
 
 ### Messages form a tree (migration 2)
