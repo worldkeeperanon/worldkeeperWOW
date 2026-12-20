@@ -3,5 +3,6 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   resolve: { alias: { '@shared': resolve('src/shared') } },
-  test: { include: ['tests/**/*.test.ts'], environment: 'node' }
+  // Generous time per test: GitHub's Windows machines are much slower than a PC.
+  test: { include: ['tests/**/*.test.ts'], environment: 'node', testTimeout: 30000 }
 })

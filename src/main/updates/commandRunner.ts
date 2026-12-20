@@ -15,16 +15,19 @@ export interface CommandRunner {
   cancel(): void
 }
 
-/** The real runner. On Windows it goes through cmd.exe, so npm (really npm.cmd) is found the same way a terminal finds it. */
+/** The real runner. On Windows npm goes through cmd.exe, so npm (really npm.cmd) is found the same way a terminal finds it. */
 export class ShellCommandRunner implements CommandRunner {
   private current: ChildProcess | null = null
 
   run(command: string, args: string[], cwd: string, onLine?: (line: string) => void): Promise<CommandResult> {
     return new Promise((resolve) => {
-      const isWindows = process.platform === 'win32'
-      const child = spawn(command, args.map((a) => (isWindows && /\s/.test(a) ? `"${a}"` : a)), {
+      // git is a real program (git.exe) and runs directly: through cmd.exe its arguments got
+      // mangled (cmd eats ^ and expands %...% in "--format=%h%x09%s", which blanked the
+      // list of changes). npm is a .cmd script on Windows, so it still needs cmd.exe.
+      const viaShell = process.platform === 'win32' && command !== 'git'
+      const child = spawn(command, args.map((a) => (viaShell && /\s/.test(a) ? `"${a}"` : a)), {
         cwd,
-        shell: isWindows,
+        shell: viaShell,
         windowsHide: true,
         // Plain text without colour codes, and no "press a key" prompts from npm.
         // GIT_TERMINAL_PROMPT=0: git may not wait for a typed password in a window nobody can see. It fails
