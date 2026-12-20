@@ -1,0 +1,36 @@
+/* Settings → Backups (components/BackupsPanel.tsx) and the overview's backup box. Uses the theme colour variables, so every theme styles it. */
+.backups-when { margin: 0.35rem 0 1rem; }
+.backups-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; align-items: start; }
+.backups-numbers .input { max-width: 8rem; }
+.backups-folder { flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+.backups-folder .mono { word-break: break-all; }
+.backups-groups { margin-top: 1.1rem; display: grid; gap: 0.5rem; }
+.backups-group { border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--surface-raised); }
+.backups-group.deleted { border-style: dashed; }
+.backups-group-head {
+  width: 100%; display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 0.8rem;
+  background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.backups-group-head:disabled { cursor: default; }
+.backups-group-head:hover:not(:disabled) { background: var(--surface-hover); }
+.backups-chevron-space { width: 15px; display: inline-block; }
+.backups-group-name { font-weight: 600; }
+.backups-group-meta { margin-left: auto; }
+.backups-tag {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.05rem 0.4rem;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+}
+.backups-tag.danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.backups-list { list-style: none; margin: 0; padding: 0 0.8rem 0.6rem; display: grid; gap: 0.35rem; }
+.backups-item {
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.5rem 0.6rem;
+  border-top: 1px solid var(--border);
+}
+.backups-item-text { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; flex: 1; min-width: 14rem; font-size: 0.9rem; }
+.backups-item-actions { display: flex; gap: 0.4rem; }
+.backups-kind { font-size: 0.75rem; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text-muted); }
+.backups-kind.kind-manual { color: var(--ok); border-color: var(--ok); }
+.backups-kind.kind-before-restore, .backups-kind.kind-before-delete { color: var(--warning); border-color: var(--warning); }
+.backups-delete:hover:not(:disabled) { color: var(--danger); border-color: var(--danger); }
+.overview-backup { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.overview-backup .muted { flex: 1; }

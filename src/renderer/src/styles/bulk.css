@@ -1,0 +1,16 @@
+/* Bulk actions bar (Approve all / Reject all in Memory review, Remove all / Restore all
+   in World memory). Layout only: colours come from the theme variables. */
+.bulk-bar {
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  margin: 0 0 1rem; padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--surface);
+}
+.bulk-show { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.bulk-show select.input { width: auto; max-width: 28rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+.bulk-actions { margin-left: auto; display: flex; gap: 0.5rem; }
+select.input.bulk-from { width: 12.5rem; max-width: 12.5rem; flex-shrink: 0; text-overflow: ellipsis; }
+.bulk-note { margin: 0 0 0.6rem; }
+
+/* Delete all forever, in the Removed tab: quieter than a full red button until hovered. */
+.button.danger-outline { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 55%, transparent); }
+.button.danger-outline:hover:not(:disabled) { background: var(--danger-soft); border-color: var(--danger); }

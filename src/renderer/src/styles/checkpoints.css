@@ -1,0 +1,68 @@
+/* Story checkpoints: the chat's Checkpoints window. Colours come from the theme variables. */
+.checkpoints-dialog { display: flex; flex-direction: column; gap: 0.85rem; }
+.checkpoint-save { display: flex; gap: 0.5rem; align-items: center; }
+.checkpoint-save .input { flex: 1; max-width: none; }
+.checkpoint-save .button { white-space: nowrap; }
+.checkpoint-show-removed { margin-right: auto; }
+
+.checkpoint-route {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface-raised); padding: 0.7rem 0.85rem; display: flex; flex-direction: column; gap: 0.55rem;
+}
+.checkpoint-route.current { border-color: var(--accent-border); box-shadow: 0 0 0 1px var(--accent-soft) inset; }
+.checkpoint-route-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.checkpoint-route-name { font-size: 1rem; }
+.checkpoint-here {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
+  padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+}
+.checkpoint-route-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem; }
+.checkpoint-rename { display: inline-flex; align-items: center; gap: 0.25rem; }
+.checkpoint-rename .input { height: 1.9rem; width: 14rem; }
+.checkpoint-none { margin: 0; }
+
+.checkpoint-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.checkpoint-item {
+  display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.35rem 0.6rem; align-items: start;
+  padding: 0.55rem 0.6rem; border-radius: var(--radius-small); background: var(--surface); border: 1px solid var(--border);
+}
+.checkpoint-item.hidden { opacity: 0.55; }
+.checkpoint-icon {
+  width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+}
+.checkpoint-item.kind-before-rewind .checkpoint-icon,
+.checkpoint-item.kind-route-tip .checkpoint-icon { background: transparent; color: var(--text-muted); border: 1px dashed var(--border-strong); }
+.checkpoint-body { min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.checkpoint-title { display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; }
+.checkpoint-excerpt { margin: 0; color: var(--text-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
+.checkpoint-speaker { color: var(--text); font-weight: 600; }
+.checkpoint-counts { margin: 0; }
+.checkpoint-actions { grid-column: 2; display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
+.checkpoint-actions .icon-button { margin-left: auto; }
+.checkpoint-actions .button { white-space: nowrap; }
+
+/* The "are you sure" view. */
+.checkpoints-confirm { display: flex; flex-direction: column; gap: 0.8rem; }
+.checkpoint-goes-to { margin: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.checkpoint-goes-to q {
+  display: block; padding: 0.45rem 0.7rem; border-left: 3px solid var(--accent-border);
+  background: var(--surface-raised); border-radius: var(--radius-small); font-style: italic;
+}
+.checkpoint-goes-to q::before, .checkpoint-goes-to q::after { content: none; }
+.checkpoint-changes { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; }
+.checkpoint-change-group {
+  border: 1px solid var(--border); border-radius: var(--radius-small); padding: 0.5rem 0.7rem; background: var(--surface-raised);
+}
+.checkpoint-change-group h4 { margin: 0 0 0.35rem; font-size: 0.86rem; }
+.checkpoint-change-group.remove h4 { color: var(--danger); }
+.checkpoint-change-group.revert h4 { color: var(--accent); }
+.checkpoint-change-group.restore h4 { color: var(--ok); }
+.checkpoint-change-group ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.2rem; max-height: 14rem; overflow: auto; font-size: 0.86rem; }
+.checkpoint-kind {
+  display: inline-block; font-size: 0.7rem; padding: 0 0.4rem; margin-right: 0.25rem; border-radius: 999px;
+  border: 1px solid var(--border-strong); color: var(--text-muted);
+}
+.checkpoint-nochange { margin: 0; padding: 0.5rem 0.75rem; border-radius: var(--radius-small); background: var(--surface-raised); border: 1px solid var(--border); }
+.checkpoint-safe { margin: 0; display: flex; gap: 0.45rem; align-items: flex-start; color: var(--text-muted); }
+.checkpoint-safe svg { flex: none; margin-top: 0.15rem; color: var(--ok); }

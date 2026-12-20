@@ -1,0 +1,270 @@
+/* Overnight extras (2026-12-08): director's note, VN choices, "Previously on…",
+   character quick-look, story book export, command palette. Colours come from the
+   theme variables, so every theme gets them; a few theme touches at the end. */
+
+/* ------------------------------------------------------------ director's note */
+.icon-dot {
+  position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent-strong); box-shadow: 0 0 0 2px var(--surface); pointer-events: none;
+}
+.director-strip {
+  display: flex; align-items: center; gap: 0.45rem; width: 100%; min-width: 0;
+  padding: 0.3rem 1rem; border: 0; border-bottom: 1px solid var(--border);
+  background: var(--accent-soft); color: var(--text); font: inherit; font-size: 0.78rem;
+  text-align: left; cursor: pointer;
+}
+.director-strip:hover { background: var(--accent-soft); filter: brightness(1.15); }
+.director-strip svg { flex: none; color: var(--accent); }
+.director-strip-label { flex: none; font-weight: 600; color: var(--accent); }
+.director-strip-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+.director-note-input { width: 100%; resize: vertical; min-height: 6rem; }
+.director-note-meta { text-align: right; margin: 0.2rem 0 0.6rem; }
+.director-ideas { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip-button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+  border-radius: 999px; padding: 0.22rem 0.6rem; font: inherit; font-size: 0.75rem; cursor: pointer;
+}
+.chip-button:hover { color: var(--text); border-color: var(--accent-border); background: var(--accent-soft); }
+
+/* ------------------------------------------------------------ reply style (Settings) */
+.sampler-fields { margin: 0.4rem 0 0.8rem; }
+.sampler-presets { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.3rem 0 0.2rem; }
+.sampler-preset {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--surface);
+  color: var(--text-muted); font: inherit; font-size: 0.82rem; cursor: pointer;
+}
+.sampler-preset:hover { border-color: var(--border-hover); color: var(--text); }
+.sampler-preset.active { border-color: var(--accent-border); background: var(--accent-soft); color: var(--text); }
+.sampler-badge {
+  font-size: 0.62rem; padding: 0.05rem 0.35rem; border-radius: 999px;
+  background: var(--accent-strong); color: var(--on-accent); font-weight: 600;
+}
+.sampler-dials { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.2rem 0.8rem; }
+.sampler-dial .hint { font-size: 0.7rem; }
+.sampler-dial.off { opacity: 0.45; }
+
+/* ------------------------------------------------------------ VN choices */
+.choices { animation: choices-in 0.2s ease both; }
+@keyframes choices-in { from { opacity: 0; translate: 0 0.4rem; } }
+.choices-head { display: flex; align-items: center; gap: 0.45rem; color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+.choices-head .choices-hint { flex: 1; font-weight: 400; }
+.choices-list { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.5rem; }
+.choice {
+  display: flex; align-items: center; gap: 0.7rem; width: 100%; text-align: left;
+  padding: 0.6rem 0.9rem; border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text);
+  font: inherit; cursor: pointer; animation: choices-in 0.25s ease both;
+  transition: border-color 0.12s, background 0.12s, transform 0.12s;
+}
+.choice:hover, .choice:focus-visible {
+  border-color: var(--accent-border); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); transform: translateX(3px);
+}
+.choice-number {
+  flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 700;
+}
+.choice-text { flex: 1; min-width: 0; line-height: 1.4; }
+.choices-loading { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.2rem 0.2rem; }
+
+/* Classic chat: a panel just above the message box. */
+.choices-classic { margin: 0 1rem; padding: 0.6rem 0.8rem 0.7rem; border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; background: var(--surface); }
+
+/* Visual novel: big choice buttons in the middle of the stage, like a VN's choice screen. */
+.vn-choices-layer {
+  position: absolute; left: 0; right: 0; top: 0; bottom: var(--vn-box-space);
+  display: flex; align-items: center; justify-content: center; z-index: 5; pointer-events: none;
+  font-size: calc(1rem * var(--vn-scale, 1.3));
+}
+.choices-novel {
+  pointer-events: auto; width: min(92%, 34em); padding: 0.6em 0.8em 0.8em;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(6px);
+  box-shadow: 0 10px 40px var(--shadow);
+}
+.choices-novel .choices-head { font-size: 0.75em; }
+.choices-novel .choice { padding: 0.7em 1em; justify-content: center; text-align: center; font-size: 0.95em; }
+.choices-novel .choice-number { width: 1.5em; height: 1.5em; font-size: 0.7em; }
+.button.small.active { border-color: var(--accent-border); background: var(--accent-soft); color: var(--text); }
+
+/* ------------------------------------------------------------ welcome back + Previously on… */
+.welcome-strip {
+  display: flex; align-items: center; gap: 0.55rem; padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--accent-2) 10%, var(--surface));
+  font-size: 0.82rem; animation: choices-in 0.3s ease both;
+}
+.welcome-strip > svg { flex: none; color: var(--accent); }
+.welcome-strip-text { flex: 1; min-width: 0; }
+.recap-layer {
+  position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 2rem;
+  background: var(--backdrop); backdrop-filter: blur(3px); animation: recap-fade 0.35s ease both;
+}
+@keyframes recap-fade { from { opacity: 0; } }
+.recap-card {
+  width: min(40rem, 100%); padding: 2rem 2.4rem 1.6rem; border: 1px solid var(--border-strong);
+  border-radius: var(--radius); background: var(--surface-raised); box-shadow: 0 20px 60px var(--shadow);
+  text-align: center; animation: recap-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes recap-rise { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+.recap-kicker { font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); }
+.recap-title { margin: 0.35rem 0 0; font-family: var(--heading-font); font-size: 1.6rem; font-weight: 600; color: var(--text); }
+.recap-rule { width: 5rem; height: 2px; margin: 1rem auto 1.1rem; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+.recap-text { margin: 0; font-size: 1.02rem; line-height: 1.75; color: var(--text); text-align: left; white-space: pre-wrap; }
+.recap-stale { margin-top: 0.6rem; }
+.recap-writing { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 1rem 0; }
+.recap-actions { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1.4rem; }
+
+/* ------------------------------------------------------------ character quick-look */
+.quicklook-name-button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
+.narration-speaker.quicklook-name-button { display: inline-block; color: inherit; }
+.narration-speaker.quicklook-name-button:hover, .vn-nameplate.quicklook-name-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* The name plate keeps its theme look (padding, colours) as a button too. */
+.vn-nameplate.quicklook-name-button { padding: 0.3em 1em; color: inherit; }
+.quicklook {
+  position: fixed; z-index: 60; width: min(26rem, calc(100vw - 16px)); padding: 0.9rem;
+  border: 1px solid var(--border-strong); border-top: 3px solid hsl(var(--hue) 60% 60%);
+  border-radius: var(--radius); background: var(--surface-raised); color: var(--text);
+  box-shadow: 0 14px 44px var(--shadow); animation: choices-in 0.16s ease both; user-select: text;
+}
+.quicklook .quicklook-close { position: absolute; top: 0.4rem; right: 0.4rem; }
+.quicklook-body { display: flex; gap: 0.85rem; }
+.quicklook-portrait {
+  flex: none; width: 6.5rem; height: 8.5rem; border-radius: var(--radius-small); overflow: hidden;
+  border: 1px solid var(--border); padding: 0; background: var(--surface); cursor: zoom-in;
+}
+.quicklook-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.quicklook-portrait.monogram-big {
+  display: grid; place-items: center; cursor: default; font-size: 2.4rem; font-weight: 600;
+  color: hsl(var(--hue) 60% 70%); background: hsl(var(--hue) 35% 18%);
+}
+.quicklook-info { flex: 1; min-width: 0; }
+.quicklook-name { font-size: 1.05rem; font-weight: 600; padding-right: 1.4rem; display: flex; align-items: center; gap: 0.4rem; }
+.quicklook-tag { font-size: 0.62rem; padding: 0.05rem 0.4rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.quicklook-aliases { margin-top: 0.1rem; }
+.quicklook-summary {
+  margin: 0.45rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--text-muted);
+  max-height: 9.5em; overflow-y: auto; white-space: pre-wrap;
+}
+.quicklook-bond { margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--border); display: grid; gap: 0.25rem; }
+.quicklook-bar { display: grid; grid-template-columns: 4.6rem 1fr 1.8rem; align-items: center; gap: 0.4rem; font-size: 0.72rem; }
+.quicklook-bar-label { color: var(--text-muted); }
+.quicklook-bar-track { position: relative; height: 6px; border-radius: 3px; background: var(--surface); border: 1px solid var(--border); }
+.quicklook-bar-track::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--border-strong); }
+.quicklook-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--ok); }
+.quicklook-bar-fill.negative { background: var(--danger); }
+.quicklook-bar-value { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.quicklook-feeling { color: var(--text-muted); font-style: italic; margin-top: 0.15rem; }
+.quicklook-loading { display: grid; place-items: center; min-height: 4rem; }
+.quicklook-unknown p { margin: 0.4rem 0 0; }
+
+/* ------------------------------------------------------------ ⋯ menu + story book export */
+.header-more { position: relative; display: inline-flex; }
+.header-menu { min-width: 15rem; z-index: 30; color: var(--text); }
+.header-menu button { color: var(--text); font: inherit; font-size: 0.84rem; white-space: nowrap; }
+.header-menu button:disabled { opacity: 0.45; cursor: default; }
+.header-menu button.danger:hover { color: var(--danger); background: var(--danger-soft); }
+.header-menu kbd { margin-left: auto; font: inherit; font-size: 0.68rem; color: var(--text-faint); }
+.menu-sep { height: 1px; margin: 0.3rem 0.2rem; background: var(--border); }
+.export-options { display: grid; gap: 0.5rem; margin: 0.8rem 0; }
+.export-option {
+  display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.75rem 0.9rem; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  font: inherit; cursor: pointer;
+}
+.export-option > svg { flex: none; color: var(--text-muted); margin-top: 0.1rem; }
+.export-option > span { display: flex; flex-direction: column; gap: 0.15rem; }
+.export-option:hover { border-color: var(--border-hover); }
+.export-option.active { border-color: var(--accent-border); background: var(--accent-soft); }
+.export-option.active > svg { color: var(--accent); }
+
+/* ------------------------------------------------------------ Ctrl+K "Jump to" */
+.palette-backdrop { place-items: start center; padding-top: 12vh; }
+.palette {
+  width: min(36rem, calc(100vw - 2rem)); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface-raised); box-shadow: 0 24px 70px var(--shadow); overflow: hidden; animation: choices-in 0.14s ease both;
+}
+.palette-search { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+.palette-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 1rem; }
+.palette-search kbd, .nav-item .nav-badge:not(.accent) { font: inherit; }
+.palette-search kbd { font-size: 0.68rem; color: var(--text-faint); border: 1px solid var(--border); border-radius: 4px; padding: 0.05rem 0.35rem; }
+.palette-list { max-height: min(26rem, 60vh); overflow-y: auto; padding: 0.35rem; }
+.palette-group { padding: 0.5rem 0.55rem 0.2rem; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+.palette-item {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.45rem 0.6rem; border: 0; border-radius: var(--radius-small);
+  background: transparent; color: var(--text); font: inherit; font-size: 0.88rem; text-align: left; cursor: pointer;
+}
+.palette-item > svg { flex: none; color: var(--text-muted); }
+.palette-item.active { background: var(--accent-soft); }
+.palette-item.active > svg { color: var(--accent); }
+.palette-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-enter { color: var(--text-faint) !important; }
+.palette-empty { padding: 1rem; text-align: center; }
+.sampler-fields > .hint { display: block; margin: 0.2rem 0 0.6rem; }
+
+/* ------------------------------------------------------------ batch 2: VN auto / skip */
+.vn-playback-badge {
+  position: absolute; right: 0.9em; bottom: 0.45em; font-size: 0.55em; letter-spacing: 0.15em; font-weight: 700;
+  color: var(--accent); opacity: 0.85; animation: vn-badge 1.6s ease-in-out infinite; pointer-events: none;
+}
+@keyframes vn-badge { 50% { opacity: 0.4; } }
+
+/* ------------------------------------------------------------ versions picker */
+.versions-grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); max-height: 65vh; overflow-y: auto; padding: 0.1rem; }
+.version-card {
+  display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); min-width: 0;
+}
+.version-card.current { border-color: var(--accent-border); box-shadow: 0 0 0 2px var(--accent-soft); }
+.version-head { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.version-text { flex: 1; max-height: 22rem; overflow-y: auto; font-size: 0.86rem; line-height: 1.55; }
+.version-card > .button { align-self: flex-end; }
+.versions-note { margin-right: auto; }
+.modal.wide:has(.versions-grid) { width: min(72rem, calc(100vw - 2rem)); }
+
+/* ------------------------------------------------------------ reply length */
+.reply-length-mini { font-weight: 700; font-size: 0.78em; min-width: 1.9em; }
+.reply-length-mini.length-short,
+.reply-length-mini.length-long { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+
+/* ------------------------------------------------------------ VN weather */
+.vn-weather { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; animation: vn-weather-in 1.2s ease both; }
+@keyframes vn-weather-in { from { opacity: 0; } }
+.vn-weather-pick { position: relative; display: inline-flex; }
+.vn-weather-menu {
+  position: absolute; bottom: calc(100% + 0.4em); right: 0; z-index: 20;
+  display: flex; flex-direction: column; min-width: 13em; padding: 0.3em;
+  background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 8px 30px var(--shadow); font-size: 0.8em; color: var(--text); font-family: var(--font, inherit);
+}
+.vn .vn-weather-menu button {
+  white-space: nowrap; text-shadow: none; text-transform: none; letter-spacing: normal;
+  text-align: left; padding: 0.4em 0.7em; border: 0; background: none; color: var(--text);
+  border-radius: calc(var(--radius) - 2px); cursor: pointer; font: inherit;
+}
+.vn .vn-weather-menu button:hover { background: var(--accent-soft); }
+.vn .vn-weather-menu button.active { color: var(--accent); font-weight: 600; }
+
+/* ------------------------------------------------------------ session dividers */
+.session-divider {
+  display: flex; align-items: center; gap: 0.8rem; margin: 1.1rem 0 0.7rem;
+  color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.04em;
+}
+.session-divider::before,
+.session-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); }
+.session-divider span {
+  padding: 0.15rem 0.7rem; border: 1px solid var(--border); border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+}
+.vn-backlog-list .session-divider { font-size: 0.85em; margin: 1em 0 0.5em; }
+/* Cursed Energy's text box is parchment with ink-coloured text: match it. */
+[data-theme='cursed']:not([data-shade='dark']) .vn-box:not(.you) .vn-weather-menu { background: #f1e4c8; border-color: rgba(60, 38, 24, 0.35); }
+
+/* ------------------------------------------------------------ VN "Who's here" */
+.vn-stage-menu { min-width: 15em; max-height: 22em; overflow-y: auto; }
+.vn-stage-heading { padding: 0.45em 0.7em 0.2em; font-size: 0.85em; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.vn-stage-empty { padding: 0.3em 0.7em; color: var(--text-muted); font-style: italic; }
+.vn-stage-row { display: flex; align-items: center; gap: 0.2em; }
+.vn-stage-name { flex: 1; padding: 0.3em 0.7em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vn .vn-stage-menu .vn-stage-row button { padding: 0.35em 0.45em; display: inline-flex; }
+.vn-stage-add { margin: 0.2em 0.5em 0.4em; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); padding: 0.3em; }
+.vn .vn-stage-menu .vn-stage-reset { margin-top: 0.3em; border-top: 1px solid var(--border); border-radius: 0; color: var(--accent); }
+[data-theme='cursed']:not([data-shade='dark']) .vn-box:not(.you) .vn-stage-add { background: #f8eedb; color: #2a1a10; }

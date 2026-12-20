@@ -1,0 +1,506 @@
+/* Visual novel mode (components/NovelView.tsx).
+   A stage with the characters' portraits, a text box at the bottom, and a backlog.
+   Built from the theme colour variables, so it follows the theme; the three themes
+   add their own touches at the end of this file. */
+
+.vn-toggle.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+.vn {
+  /* --vn-scale and --vn-box-width are set on the page from Settings → Interface →
+     Visual novel mode (App.tsx), with these fallbacks. --vn-scale sizes the text box
+     (everything inside it uses "em", so it all grows together); --vn-box-width is how
+     much of the chat area it spans. */
+  --vn-box-space: calc(12.5rem * var(--vn-scale, 1.3));   /* how far above the bottom the characters stand */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  user-select: none;
+  isolation: isolate;
+}
+
+/* ------------------------------------------------------------- stage */
+.vn-stage { position: absolute; inset: 0; cursor: pointer; }
+.vn-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 55% at 50% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 12% 8%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 90% 15%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 70%, var(--bg)), var(--bg) 85%);
+}
+/* A soft floor line where the characters stand. */
+.vn-backdrop::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: calc(var(--vn-box-space) - 0.2rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 35%, transparent), transparent);
+  transition: bottom 0.35s ease;
+}
+.box-hidden .vn-backdrop::after { bottom: 1.2rem; }
+
+.vn-cast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.25rem;
+  bottom: calc(var(--vn-box-space) - 3.5rem);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.5%;
+  padding: 0 3%;
+  transition: bottom 0.35s ease;
+  pointer-events: none;
+}
+.box-hidden .vn-cast { bottom: 1.8rem; }
+
+.vn-sprite {
+  position: relative;
+  height: 100%;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 34%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  filter: brightness(0.5) saturate(0.6);
+  transform: translateY(0.6rem) scale(0.97);
+  transform-origin: 50% 100%;
+  transition: filter 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  animation: vn-enter 0.45s ease both;
+}
+.vn-cast.count-3 .vn-sprite { max-width: 31%; }
+.vn-cast.count-4 .vn-sprite { max-width: 24%; }
+.vn-cast.narrating .vn-sprite { filter: brightness(0.82) saturate(0.85); transform: none; }
+.vn-sprite.speaking { filter: none; transform: none; z-index: 2; }
+@keyframes vn-enter {
+  from { opacity: 0; translate: 0 1.5rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Portraits keep their own shape: tall sprites stay tall, square busts stay square.
+   The bottom edge fades out so it melts into the text box. */
+.vn-sprite img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  filter: drop-shadow(0 10px 24px var(--shadow));
+}
+/* A change of expression fades the new face in. */
+.vn-sprite img.vn-face { animation: vn-fade 0.22s ease both; }
+
+/* A character without a portrait: a tall card with their initial. */
+.vn-silhouette {
+  height: 78%;
+  aspect-ratio: 3 / 5;
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 48% 48% 10% 10% / 26% 26% 6% 6%;
+  background:
+    radial-gradient(60% 40% at 50% 22%, hsl(var(--hue) 40% 42% / 0.85), transparent 72%),
+    linear-gradient(180deg, hsl(var(--hue) 30% 24%), hsl(var(--hue) 25% 12%) 80%);
+  box-shadow: inset 0 0 0 1px hsl(var(--hue) 50% 60% / 0.35), 0 10px 30px var(--shadow);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+}
+.vn-silhouette span {
+  font-size: clamp(2.5rem, 8vh, 5rem);
+  font-weight: 600;
+  font-family: var(--heading-font);
+  color: hsl(var(--hue) 70% 85% / 0.85);
+  margin-bottom: 30%;
+}
+.vn-sprite-name {
+  display: none;
+  margin-top: 0.3rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-small);
+  font-size: 0.78rem;
+  background: var(--backdrop);
+  color: var(--text);
+  white-space: nowrap;
+}
+.box-hidden .vn-sprite-name { display: block; }
+
+.vn-show-box {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--backdrop);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.vn-show-box:hover { color: var(--text); border-color: var(--border-hover); }
+
+/* ------------------------------------------------------------- text box */
+.vn-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.9em;
+  font-size: calc(1rem * var(--vn-scale, 1.3));
+  /* At least 40em (so small screens don't get a narrow box), never wider than the stage. */
+  width: min(96%, max(var(--vn-box-width, 70%), 40em));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.35em 1.1em 0.8em;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -4px 40px var(--shadow);
+  z-index: 3;
+  animation: vn-box-in 0.25s ease both;
+}
+@keyframes vn-box-in { from { opacity: 0; translate: 0 0.6em; } }
+
+.vn-box-top { display: flex; align-items: flex-end; gap: 0.5em; min-height: 1.6em; }
+.vn-nameplate {
+  margin-top: -1.45em;
+  padding: 0.3em 1em;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  font-size: 0.98em;
+  letter-spacing: 0.02em;
+  color: hsl(var(--hue) 80% 90%);
+  background: linear-gradient(180deg, hsl(var(--hue) 45% 30%), hsl(var(--hue) 45% 22%));
+  box-shadow: inset 0 0 0 1px hsl(var(--hue) 60% 60% / 0.55), 0 4px 14px var(--shadow);
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vn-nameplate.narrator {
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  font-weight: 500;
+  font-style: italic;
+}
+.vn-box.you .vn-nameplate {
+  color: var(--on-accent);
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 4px 14px var(--shadow);
+}
+.vn-tools { margin-left: auto; display: flex; align-items: center; gap: 0.1em; opacity: 0.7; transition: opacity 0.15s; }
+.vn-box:hover .vn-tools { opacity: 1; }
+.vn-tools-gap { width: 1px; height: 1em; margin: 0 0.35em; background: var(--border-strong); }
+
+.vn-text {
+  position: relative;
+  height: 7.4em;
+  overflow-y: auto;
+  margin-top: 0.45em;
+  padding-right: 1.6em;
+  font-size: 1.08em;
+  line-height: 1.65;
+  cursor: pointer;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vn-box.narrator .vn-text { color: color-mix(in srgb, var(--text) 88%, var(--text-muted)); }
+.vn-line + .vn-line, .vn-action + .vn-line, .vn-line + .vn-action { margin-top: 0.2em; }
+.vn-action { color: var(--text-muted); font-style: italic; }
+.vn-text em { color: var(--text-muted); }
+.vn-text .speech { color: var(--speech); }
+.vn-empty { color: var(--text-muted); font-style: italic; }
+.vn-writing { display: inline-block; margin-left: 0.4em; }
+/* The "click to go on" marker. */
+.vn-next {
+  position: absolute;
+  right: 0.3em;
+  bottom: 0.3em;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--accent);
+  animation: vn-bob 1s ease-in-out infinite;
+}
+@keyframes vn-bob { 50% { translate: 0 3px; opacity: 0.55; } }
+
+.vn-input { margin-top: 0.55em; padding-top: 0.6em; border-top: 1px solid var(--border); user-select: text; }
+.vn-input-row { display: flex; gap: 0.6em; align-items: flex-end; }
+.vn-input-row .composer-input { max-height: 8em; }
+.vn-box .input { padding: 0.5em 0.65em; }
+.vn-box .button { padding: 0.45em 0.85em; }
+.vn-box .button.small { padding: 0.25em 0.6em; font-size: 0.8em; }
+.vn-box .icon-button { width: 1.75em; height: 1.75em; }
+.vn-box .icon-button.tiny { width: 1.45em; height: 1.45em; }
+.vn-box .icon-button svg { width: 1.05em; height: 1.05em; }
+.vn-input-wait { flex: 1; padding: 0.4em 0; }
+
+/* ------------------------------------------------------------- backlog */
+.vn-backlog {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  /* Flex, not grid: a grid row grows with its content, so the panel used to get as
+     tall as the whole backlog and the bottom was cut off instead of scrolling. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--backdrop);
+  backdrop-filter: blur(6px);
+  animation: vn-fade 0.18s ease both;
+}
+@keyframes vn-fade { from { opacity: 0; } }
+.vn-backlog-panel {
+  font-size: calc(1rem * var(--vn-scale, 1.3));
+  width: min(94%, max(calc(var(--vn-box-width, 70%) - 6%), 40em));
+  height: calc(100% - 2rem);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 20px 60px var(--shadow);
+  user-select: text;
+}
+.vn-backlog-head { display: flex; align-items: center; gap: 0.8rem; padding: 0.7em 0.9em; border-bottom: 1px solid var(--border); }
+.vn-backlog-head h3 { display: flex; align-items: center; gap: 0.45rem; font-size: 1em; font-family: var(--heading-font); }
+.vn-backlog-head .icon-button { margin-left: auto; }
+.vn-backlog-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.8em 1em 1.2em; }
+.vn-log-entry {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 1em;
+  width: 100%;
+  padding: 0.4em 0.5em;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vn-log-entry:hover { background: var(--surface-hover); }
+.vn-log-entry.current { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.vn-log-entry.later { opacity: 0.6; }
+.vn-log-entry.later:hover { opacity: 1; }
+.vn-log-entry.new-message { margin-top: 0.7rem; }
+.vn-log-name {
+  text-align: right;
+  font-weight: 600;
+  color: hsl(var(--hue) 70% 74%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vn-log-entry.you .vn-log-name { color: var(--accent); }
+.vn-log-entry.narrator .vn-log-text { color: color-mix(in srgb, var(--text) 80%, var(--text-muted)); }
+.vn-log-text .speech { color: var(--speech); }
+.vn-log-text em { color: var(--text-muted); }
+.vn-backlog-list .context-divider { margin: 0.8rem 0; }
+
+/* =====================================================================
+   Theme touches
+   ===================================================================== */
+
+/* Cursed Energy: an ink-dark stage with a faint red glow, a parchment text box with
+   torn edges, brush-stroke name tags (black ink for the narrator, red for everyone
+   else) and a red seal stamp. The paper, edges and brush shapes come from themes.css. */
+[data-theme='cursed'] .vn-backdrop {
+  background:
+    radial-gradient(55% 45% at 50% 100%, rgba(150, 30, 26, 0.22), transparent 70%),
+    radial-gradient(35% 50% at 8% 30%, rgba(150, 30, 26, 0.08), transparent 70%),
+    linear-gradient(180deg, #120c0b, #080606 80%);
+}
+[data-theme='cursed'] .vn-backdrop::after { background: linear-gradient(90deg, transparent, rgba(196, 36, 29, 0.7), transparent); }
+[data-theme='cursed'] .vn-box {
+  /* Dark ink text on the paper. */
+  --text: var(--ink);
+  --text-muted: var(--ink-soft);
+  --text-faint: #8b7560;
+  --border-strong: rgba(60, 38, 24, 0.35);
+  --surface-hover: rgba(60, 38, 24, 0.14);   /* button hover on the paper */
+  isolation: isolate;
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 0.6px #1a0f0a) drop-shadow(0 0 0.6px #1a0f0a) drop-shadow(0 -4px 30px rgba(0, 0, 0, 0.6));
+  font-family: var(--heading-font);
+}
+[data-theme='cursed'] .vn-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  clip-path: var(--torn);
+}
+[data-theme='cursed'] .vn-box.you::before {
+  background: var(--paper-grain), radial-gradient(120% 160% at 40% 40%, #8e1a17 40%, #6c0f0e 85%, #4f0a09);
+}
+[data-theme='cursed'] .vn-box.you { --surface-hover: rgba(255, 230, 210, 0.16); --text: #fbeee0; --text-muted: #e9b9a6; --border-strong: rgba(255, 220, 200, 0.3); }
+[data-theme='cursed'] .vn-box .speech { color: #3a1a12; font-weight: 600; }
+[data-theme='cursed'] .vn-box.you .speech { color: #fff4ea; font-weight: 500; }
+[data-theme='cursed'] .vn-nameplate,
+[data-theme='cursed'] .vn-nameplate.narrator,
+[data-theme='cursed'] .vn-box.you .vn-nameplate {
+  padding: 0.3em 2.4em 0.32em 0.8em;
+  border-radius: 0;
+  background: var(--brush-red);
+  clip-path: var(--brush);
+  box-shadow: none;
+  color: #fbeee0;
+  font-family: var(--heading-font);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+[data-theme='cursed'] .vn-nameplate.narrator { background: var(--brush-ink); }
+[data-theme='cursed'] .vn-sprite.speaking img { filter: drop-shadow(0 0 18px rgba(196, 36, 29, 0.3)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6)); }
+[data-theme='cursed'] .vn-next { border-top-color: var(--seal); }
+[data-theme='cursed'] .vn-log-name { font-family: var(--heading-font); }
+
+/* Neon Grid: a glowing perspective grid floor, an angled text box with a red frame
+   line, techy name tags (gold for you, cyan for everyone else). */
+[data-theme='neon'] .vn-backdrop {
+  background:
+    radial-gradient(60% 40% at 50% 100%, rgba(25, 230, 255, 0.16), transparent 70%),
+    radial-gradient(30% 40% at 85% 10%, rgba(255, 75, 75, 0.08), transparent 70%),
+    linear-gradient(180deg, #0b0e12, #08070a 75%);
+}
+[data-theme='neon'] .vn-backdrop::before {
+  content: '';
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 55%;
+  background:
+    linear-gradient(rgba(25, 230, 255, 0.22) 1px, transparent 1px) 0 0 / 60px 40px,
+    linear-gradient(90deg, rgba(25, 230, 255, 0.22) 1px, transparent 1px) 0 0 / 60px 40px;
+  transform: perspective(380px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%);
+  mask-image: linear-gradient(180deg, transparent, #000 60%);
+}
+[data-theme='neon'] .vn-backdrop::after { background: linear-gradient(90deg, transparent, rgba(255, 75, 75, 0.85), transparent); }
+[data-theme='neon'] .vn-box {
+  --shape: polygon(0 0, calc(100% - var(--cut) * 1.6) 0, 100% calc(var(--cut) * 1.6), 100% 100%, calc(var(--cut) * 1.6) 100%, 0 calc(100% - var(--cut) * 1.6));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 8px rgba(53, 201, 211, 0.25));
+}
+/* The frame and fill are drawn underneath, so the angled shape doesn't clip the name tag. */
+[data-theme='neon'] .vn-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bubble-teal-line);
+  clip-path: var(--shape);
+}
+[data-theme='neon'] .vn-box::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%), rgba(8, 22, 25, 0.94);
+  clip-path: var(--shape);
+}
+[data-theme='neon'] .vn-box.narrator::before { background: var(--bubble-narrator-line); }
+[data-theme='neon'] .vn-box.you { filter: drop-shadow(0 0 8px rgba(224, 172, 62, 0.25)); }
+[data-theme='neon'] .vn-box.you::before { background: var(--bubble-gold-line); }
+[data-theme='neon'] .vn-box.you::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%), rgba(26, 19, 7, 0.95); }
+[data-theme='neon'] .vn-nameplate {
+  border-radius: 0;
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8em;
+  color: #02151a;
+  background: var(--accent);
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  padding-right: 1.4em;
+}
+[data-theme='neon'] .vn-nameplate.narrator { color: #a9e4ea; background: var(--bubble-narrator-line); font-style: normal; }
+[data-theme='neon'] .vn-box.you .vn-nameplate { background: var(--gold); color: #1a1205; }
+[data-theme='neon'] .vn-text { font-family: var(--heading-font); font-weight: 500; color: var(--bubble-teal-text); letter-spacing: 0.01em; }
+[data-theme='neon'] .vn-box.narrator .vn-text { color: #a9e4ea; }
+[data-theme='neon'] .vn-box.you .vn-text { color: var(--bubble-gold-text); }
+[data-theme='neon'] .vn-text .speech { color: #ffffff; }
+[data-theme='neon'] .vn-action, [data-theme='neon'] .vn-text em { color: #5fb9c0; }
+[data-theme='neon'] .vn-input { border-top-color: rgba(255, 75, 75, 0.55); }
+[data-theme='neon'] .vn-sprite.speaking img { filter: drop-shadow(0 0 14px rgba(25, 230, 255, 0.3)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6)); }
+[data-theme='neon'] .vn-silhouette { border-radius: 2px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+[data-theme='neon'] .vn-backlog-panel { border-radius: 0; border-color: var(--bubble-teal-line); box-shadow: 0 0 20px rgba(53, 201, 211, 0.15); }
+[data-theme='neon'] .vn-log-name { font-family: var(--heading-font); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8em; color: var(--accent); padding-top: 0.15rem; }
+[data-theme='neon'] .vn-log-entry.you .vn-log-name { color: var(--gold); }
+[data-theme='neon'] .vn-log-text { font-family: var(--heading-font); }
+
+/* ------------------------------------------------------------- scene backgrounds
+   A place's background fills the stage behind the characters (BackgroundsDialog.tsx
+   adds them; shared/sceneBackground.ts picks one). A new scene fades in, and a soft
+   shade at the bottom keeps the text box readable on bright pictures. */
+.vn-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  animation: vn-bg-in 0.6s ease-out;
+}
+.vn.has-bg .vn-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
+}
+.vn.has-bg.box-hidden .vn-stage::after { background: linear-gradient(180deg, transparent 75%, rgba(0, 0, 0, 0.3) 100%); }
+@keyframes vn-bg-in { from { opacity: 0; } to { opacity: 1; } }
+.vn-tools .icon-button.active { color: var(--accent); }
+
+/* The background picker reuses the backlog's panel. */
+.vn-bg-picker .vn-backlog-list { display: flex; flex-direction: column; gap: 0.9em; }
+.vn-bg-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: 0.6em; }
+.vn-bg-option {
+  display: flex; flex-direction: column; gap: 0.35em; padding: 0.35em; text-align: left; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-small); cursor: pointer;
+}
+.vn-bg-option:hover { border-color: var(--accent-border); }
+.vn-bg-option.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.vn-bg-option > span { display: flex; flex-direction: column; gap: 0.1em; padding: 0 0.2em 0.15em; }
+.vn-bg-thumb {
+  aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; color: var(--text-faint);
+  border-radius: calc(var(--radius-small) - 2px); background: var(--surface-raised);
+}
+.vn-bg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vn-bg-place h4 { margin: 0 0 0.45em; font-size: 0.9em; font-family: var(--heading-font); color: var(--text-muted); }
+.vn-bg-empty { margin: 0; }

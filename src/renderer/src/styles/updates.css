@@ -1,0 +1,25 @@
+/* Settings → Updates (components/UpdatesPanel.tsx). Uses the theme colour variables, so every theme styles it. */
+.updates-folder { flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+.updates-message { margin: 0.75rem 0 0; white-space: pre-wrap; font-size: 0.88rem; }
+.updates-changes { margin-top: 1rem; }
+.updates-changes ul { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.9rem; }
+.updates-progress {
+  margin-top: 1rem; padding: 0.9rem 1rem;
+  border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--surface-raised);
+}
+.updates-progress ol { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.45rem; }
+.updates-progress li { display: flex; align-items: center; gap: 0.55rem; color: var(--text-faint); font-size: 0.9rem; }
+.updates-progress li.active { color: var(--text); }
+.updates-progress li.done { color: var(--ok); }
+.updates-progress li.failed { color: var(--danger); }
+.updates-dot { width: 15px; display: inline-flex; justify-content: center; }
+.updates-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
+.updates-progress .row { margin-top: 0.6rem; }
+.updates-log {
+  margin: 0.6rem 0 0; max-height: 14rem; overflow: auto; padding: 0.6rem 0.75rem;
+  font-family: 'Cascadia Mono', Consolas, monospace; font-size: 0.75rem; line-height: 1.45;
+  background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); border-radius: var(--radius-small);
+  white-space: pre-wrap; word-break: break-all;
+}
+.spin { animation: updates-spin 0.9s linear infinite; }
+@keyframes updates-spin { to { transform: rotate(360deg); } }

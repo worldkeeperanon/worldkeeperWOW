@@ -1,0 +1,53 @@
+/* Bonds (relationship tracker): the chat's Bonds window. Colours come from the theme variables. */
+.bonds-dialog { display: flex; flex-direction: column; gap: 0.8rem; }
+.bond-pending {
+  padding: 0.5rem 0.75rem; border-radius: var(--radius-small);
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+}
+.bond-empty { text-align: center; padding: 1.5rem 1rem; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.bond-empty p:first-of-type { color: var(--text); font-weight: 600; }
+
+.bond-card {
+  background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;
+}
+.bond-head { display: flex; align-items: center; gap: 0.7rem; }
+.bond-portrait { width: 40px; height: 40px; flex: none; border-radius: 50%; object-fit: cover; }
+.bond-name { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.bond-feeling { font-style: italic; color: var(--speech); font-size: 0.88rem; }
+
+.bond-bars { display: flex; flex-direction: column; gap: 0.35rem; }
+.bond-bar-row { display: grid; grid-template-columns: 5.5rem 1fr 2.2rem; align-items: center; gap: 0.6rem; }
+.bond-bar-label { color: var(--text-muted); }
+.bond-bar { position: relative; height: 8px; border-radius: 8px; background: var(--border); overflow: hidden; }
+.bond-bar-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-strong); }
+.bond-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 8px; }
+.bond-bar-fill.pos { background: var(--ok); }
+.bond-bar-fill.neg { background: var(--danger); }
+.bond-bar-value { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.bond-bar-value.pos { color: var(--ok); }
+.bond-bar-value.neg { color: var(--danger); }
+
+.bond-history-toggle {
+  align-self: flex-start; background: none; border: none; padding: 0; cursor: pointer;
+  color: var(--text-muted); display: inline-flex; align-items: center; gap: 0.25rem;
+}
+.bond-history-toggle:hover { color: var(--text); }
+.bond-history { list-style: none; margin: 0; padding: 0 0 0 0.4rem; border-left: 2px solid var(--border-strong); display: flex; flex-direction: column; gap: 0.6rem; }
+.bond-step { padding-left: 0.7rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.bond-step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.bond-chip { padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text-muted); }
+.bond-chip.pos { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.bond-chip.neg { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.bond-chip.by-you { color: var(--accent); border-color: var(--accent-border); }
+.bond-quote { margin: 0.1rem 0 0; padding: 0.2rem 0.6rem; border-left: 2px solid var(--accent-border); color: var(--text-muted); font-style: italic; }
+
+.bond-adjust { display: flex; flex-direction: column; gap: 0.45rem; }
+.bond-adjust .field { margin-bottom: 0.4rem; }
+.bond-slider { display: grid; grid-template-columns: 5.5rem 1fr 2.2rem 9.5rem; align-items: center; gap: 0.6rem; }
+.bond-slider input[type='range'] { max-width: none; width: 100%; }
+.bond-slider-words { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bond-adjust-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+.bond-add { display: flex; gap: 0.5rem; align-items: center; margin-right: auto; }
+.bond-add select { width: 14rem; height: 2rem; padding: 0 0.5rem; font-size: 0.85rem; }

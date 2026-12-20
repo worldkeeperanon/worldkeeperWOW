@@ -1,0 +1,44 @@
+/* Memory search: the Settings section and the "Memories used" list in chats. */
+
+.search-modes { display: grid; gap: 0.5rem; margin: 0.75rem 0; }
+.search-mode {
+  display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer;
+  padding: 0.65rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface-raised);
+}
+.search-mode:hover { border-color: var(--border-hover); }
+.search-mode.selected { border-color: var(--accent-border); background: var(--accent-soft); }
+.search-mode input { margin-top: 0.2rem; accent-color: var(--accent); }
+.search-mode-text { display: grid; gap: 0.1rem; }
+.search-mode-text .hint { margin: 0; }
+.search-mode-title { font-weight: 600; }
+
+.search-status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0.4rem 0 0.6rem; }
+.status-dot { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; color: var(--text-muted); }
+.status-dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); flex: none; }
+.status-dot.ok::before { background: var(--ok); }
+.status-dot.busy::before { background: var(--accent); }
+.status-dot.bad { color: var(--danger); }
+.status-dot.bad::before { background: var(--danger); }
+.search-progress { flex: 1 1 100%; height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.search-progress > div { height: 100%; background: var(--accent); transition: width 0.2s; }
+.search-problem {
+  font-size: 0.84rem; color: var(--warning); margin: 0.5rem 0 0;
+  padding: 0.45rem 0.7rem; border-left: 3px solid var(--warning); background: var(--surface-raised);
+}
+
+/* "Memories used" in a chat */
+.picks-dialog { display: grid; gap: 1rem; }
+.picks-summary { margin: 0; }
+.picks-group h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 0.35rem; }
+.picks-group p.hint { margin: -0.2rem 0 0.4rem; }
+.picks-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.picks-list li {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-small); background: var(--surface-raised);
+}
+.picks-kind { font-size: 0.72rem; color: var(--text-faint); min-width: 5.5rem; }
+.picks-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picks-score { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-muted); }
+.picks-bar { width: 48px; height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.picks-bar > span { display: block; height: 100%; background: var(--accent); }

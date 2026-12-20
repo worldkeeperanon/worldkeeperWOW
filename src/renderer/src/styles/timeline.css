@@ -1,0 +1,83 @@
+/* Timeline page. Uses the theme colour variables, so all three themes work;
+   the theme-specific touches are at the bottom. */
+
+.tl-filters { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.tl-filters .segmented { margin-bottom: 0; }
+.tl-filters .segment { background: transparent; }
+.tl-filters .segment.active { background: var(--surface-raised); }
+.tl-chat-select { width: auto; max-width: 18rem; height: auto; padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+
+/* Three columns: in-world time | the line with its marker | the card. */
+.tl-item { display: grid; grid-template-columns: 7.5rem 2.25rem 1fr; align-items: stretch; }
+.tl-when {
+  padding-top: 1.05rem; padding-right: 0.4rem; text-align: right;
+  font-size: 0.8rem; line-height: 1.3; color: var(--text-muted); overflow-wrap: anywhere;
+}
+.tl-rail { position: relative; display: flex; justify-content: center; }
+.tl-rail::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%);
+  background: var(--border-strong);
+}
+.tl-dot {
+  position: relative; z-index: 1; margin-top: 0.85rem;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--bg); border: 2px solid var(--accent); color: var(--accent);
+  font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.tl-diamond {
+  position: relative; z-index: 1; margin-top: 0.75rem; width: 0.6rem; height: 0.6rem; transform: rotate(45deg);
+  background: var(--bg); border: 2px solid var(--accent-2);
+}
+
+.tl-event { padding: 0.4rem 0; }
+.tl-card { min-width: 0; }
+.tl-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tl-meta .pill { display: inline-flex; align-items: center; gap: 0.25rem; }
+
+/* A world-state change: one compact line under the event it followed. */
+.tl-change { padding: 0.1rem 0; }
+.tl-change-card { min-width: 0; padding: 0.4rem 0.2rem 0.45rem 0.3rem; }
+.tl-change-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; font-size: 0.9rem; }
+.tl-subject {
+  border: 0; background: none; padding: 0; cursor: pointer; font-weight: 600; color: var(--text);
+}
+.tl-subject:hover { color: var(--accent); }
+.tl-key { color: var(--text-muted); }
+.tl-key::after { content: ':'; }
+.tl-old { color: var(--text-faint); text-decoration: line-through; }
+.tl-arrow { color: var(--text-faint); flex: none; }
+.tl-new { color: var(--text); font-weight: 500; }
+.tl-change-history { opacity: 0.4; }
+.tl-change:hover .tl-change-history { opacity: 1; }
+.tl-change-source { display: flex; align-items: baseline; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.2rem; }
+.tl-change-source svg { flex: none; position: relative; top: 2px; }
+.tl-change-source .proposal-quote { flex: 0 1 auto; min-width: 0; }
+
+/* "From the start" and "Now" labels on the line. */
+.tl-heading { display: grid; grid-template-columns: 7.5rem 2.25rem 1fr; }
+.tl-heading span {
+  grid-column: 2 / 4; justify-self: start; position: relative; left: 0.1rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint);
+  padding: 0.2rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--bg);
+}
+.tl-now span { color: var(--accent); border-color: var(--accent-border); }
+
+.tl-card .record-actions .icon-button:disabled { opacity: 0.2; cursor: default; }
+
+/* ------------------------------------------------------------- themes */
+[data-theme='cursed'] .tl-dot { box-shadow: 0 0 10px rgba(125, 76, 240, 0.35); font-family: var(--heading-font); }
+[data-theme='cursed'] .tl-rail::before { background: linear-gradient(var(--accent-strong), var(--accent-2)); opacity: 0.45; }
+[data-theme='cursed'] .tl-heading span { font-family: var(--heading-font); }
+
+[data-theme='neon'] .tl-dot {
+  border-radius: 2px; font-family: var(--heading-font);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+  box-shadow: 0 0 10px rgba(25, 230, 255, 0.35);
+}
+[data-theme='neon'] .tl-rail::before { background: var(--accent-2); opacity: 0.55; width: 1px; }
+[data-theme='neon'] .tl-heading span { border-radius: 2px; font-family: var(--heading-font); letter-spacing: 0.16em; }
+[data-theme='neon'] .tl-now span { color: var(--accent); box-shadow: 0 0 10px rgba(25, 230, 255, 0.2); }
+[data-theme='neon'] .tl-when { font-family: var(--heading-font); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+[data-theme='neon'] .tl-new { color: var(--warning); }

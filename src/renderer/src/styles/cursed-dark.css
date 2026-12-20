@@ -1,0 +1,102 @@
+/* =====================================================================
+   Cursed Energy Dark — the night version of Cursed Energy.
+   When this theme is picked, <html> gets data-theme="cursed" AND
+   data-shade="dark" (see theme.ts). So every Cursed Energy rule still
+   applies (brush-stroke name tags, seal stamps, torn edges, fonts), and
+   this file only swaps the light parchment for charred, ink-dark paper
+   with light text. The extra [data-shade='dark'] makes these rules
+   "stronger" than the normal Cursed Energy ones, so they win.
+   ===================================================================== */
+:root[data-theme='cursed'][data-shade='dark'] {
+  --bg: #090707;
+  --bg-sidebar: #0f0b0a;
+  --speech: #f3cf96;
+
+  /* The "ink" colours are the text written on the paper. On dark paper they become light. */
+  --ink: #ecdfc8;
+  --ink-soft: #b8a28a;
+  --ink-faint: #85725f;
+  --ink-speech: #f3cf96;           /* quoted speech: warm old gold */
+
+  /* A pale grain and dark smoke stains, so the dark paper still has texture. */
+  --paper-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92 0 0 0 0 0.84 0 0 0 0 0.72 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-smoke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.03' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.02 0 0 0 0 0.01 0 0 0 0 0.01 0 0 0 0.6 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  --paper:
+    var(--paper-grain-dark),
+    var(--paper-smoke),
+    radial-gradient(120% 140% at 50% 45%, #2c2321 40%, #221a18 78%, #170f0e 100%);
+  /* A faint warm rim around each torn piece, so its ragged edge shows against the black page. */
+  --paper-rim: drop-shadow(0 0 0.6px rgba(236, 200, 160, 0.35)) drop-shadow(0 0 0.4px rgba(196, 36, 29, 0.35));
+  /* The narrator's black tag must stand out from the dark paper, so it is pure ink with a red edge. */
+  --brush-ink: var(--paper-grain-dark), linear-gradient(180deg, #050303, #0b0606 60%, #2a0907);
+}
+
+/* ---------------------------------------------------- dark paper sidebar */
+[data-theme='cursed'][data-shade='dark'] .sidebar {
+  --text: var(--ink);
+  --text-muted: var(--ink-soft);
+  --text-faint: var(--ink-faint);
+  --border: rgba(236, 200, 160, 0.12);
+  --surface-hover: rgba(236, 200, 160, 0.07);
+  background:
+    var(--paper-grain-dark),
+    var(--paper-smoke),
+    linear-gradient(90deg, #161110, #1d1614 40%, #140f0e);
+  border-right: 1px solid #2e2321;
+  box-shadow: inset -1px 0 0 rgba(196, 36, 29, 0.4), inset -8px 0 14px -8px rgba(0, 0, 0, 0.8);
+}
+[data-theme='cursed'][data-shade='dark'] .sidebar-section + .sidebar-section { border-top-color: rgba(236, 200, 160, 0.1); }
+[data-theme='cursed'][data-shade='dark'] .sidebar ::-webkit-scrollbar-thumb { background: rgba(236, 200, 160, 0.16); border-color: #161110; }
+
+/* ------------------------------------------------------------- chat */
+[data-theme='cursed'][data-shade='dark'] .message .message-text:not(:has(.narration)),
+[data-theme='cursed'][data-shade='dark'] .narration-block {
+  filter: var(--paper-rim) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7));
+}
+/* Your red panel keeps its own look. */
+[data-theme='cursed'][data-shade='dark'] .message.user .message-text {
+  filter: drop-shadow(0 0 0.6px rgba(236, 120, 100, 0.35)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7));
+}
+[data-theme='cursed'][data-shade='dark'] .message-text .speech,
+[data-theme='cursed'][data-shade='dark'] .narration-block.character .speech { color: var(--ink-speech); }
+[data-theme='cursed'][data-shade='dark'] .message.user .message-text .speech { color: #fff4ea; }
+/* The square seal stamp: "multiply" would make it vanish on dark paper, so it is painted normally. */
+[data-theme='cursed'][data-shade='dark'] .message .message-text:not(:has(.narration))::after,
+[data-theme='cursed'][data-shade='dark'] .narration-content::after {
+  mix-blend-mode: normal;
+  color: #d8433a;
+  border-color: #d8433a;
+  outline-color: rgba(216, 67, 58, 0.45);
+  opacity: 0.8;
+}
+[data-theme='cursed'][data-shade='dark'] .message.user .message-text::after { color: #e9a28f; border-color: #d2675a; opacity: 0.7; }
+/* Black tags get a thin red line underneath so they read on the dark paper. */
+[data-theme='cursed'][data-shade='dark'] .message.narrator-voice .message-name,
+[data-theme='cursed'][data-shade='dark'] .narration-block.narrator .narration-speaker {
+  box-shadow: inset 0 -2px 0 rgba(196, 36, 29, 0.85);
+}
+[data-theme='cursed'][data-shade='dark'] .composer-input { background: #0d0a09; }
+
+/* ----------------------------------------------------- visual novel mode */
+[data-theme='cursed'][data-shade='dark'] .vn-box {
+  --text-faint: var(--ink-faint);
+  --border-strong: rgba(236, 200, 160, 0.22);
+  --surface-hover: rgba(236, 200, 160, 0.09);
+  filter: var(--paper-rim) drop-shadow(0 -4px 30px rgba(0, 0, 0, 0.75));
+}
+[data-theme='cursed'][data-shade='dark'] .vn-box.you {
+  --text-faint: #c9978a;
+  --border-strong: rgba(255, 220, 200, 0.3);
+  --surface-hover: rgba(255, 230, 210, 0.16);
+}
+[data-theme='cursed'][data-shade='dark'] .vn-box .speech { color: var(--ink-speech); }
+[data-theme='cursed'][data-shade='dark'] .vn-box.you .speech { color: #fff4ea; }
+[data-theme='cursed'][data-shade='dark'] .vn-nameplate.narrator { box-shadow: inset 0 -2px 0 rgba(196, 36, 29, 0.85); }
+
+/* ------------------------------------------------- Settings preview tile */
+.swatch-cursed-dark { background: radial-gradient(circle at 100% 0%, rgba(150, 30, 26, 0.35), transparent 60%), #090707; }
+.swatch-cursed-dark i { background: linear-gradient(90deg, #161110, #1d1614); box-shadow: inset -1px 0 0 #c4241d; }
+.swatch-cursed-dark b { background: #2c2321; height: 0.5rem; box-shadow: 0 0 0 1px rgba(236, 200, 160, 0.25); }
+.swatch-cursed-dark b:nth-of-type(1) { background: linear-gradient(180deg, #b3241f, #6e0f0e); box-shadow: none; height: 0.35rem; top: 0.45rem; width: 22%; }
+.swatch-cursed-dark b:nth-of-type(2) { opacity: 1; top: 1.05rem; height: 0.8rem; width: 52%; }
+.swatch-cursed-dark b:nth-of-type(3) { background: #8e1a17; box-shadow: none; left: auto; right: 10%; top: 2.2rem; width: 30%; }

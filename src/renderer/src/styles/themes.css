@@ -1,0 +1,702 @@
+/* Worldkeeper — extra themes.
+   The app sets <html data-theme="..."> from Settings → Interface → Theme.
+   Each theme below swaps the colour variables from global.css, then adds a few
+   small decorative touches. "Midnight" (the default) needs nothing here.
+   Effects are kept subtle on purpose: no moving animation, nothing behind the text
+   strong enough to hurt readability. */
+
+/* Fonts are bundled with the app (no internet needed). Both are free under the
+   SIL Open Font License; the licence files sit next to the font files. */
+@font-face {
+  font-family: 'Shippori Mincho';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/shippori-mincho-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Shippori Mincho';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/shippori-mincho-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/chakra-petch-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/chakra-petch-latin-600-normal.woff2') format('woff2');
+}
+
+/* =====================================================================
+   Cursed Energy — an ink-and-talisman look.
+   Ink-black frame, aged parchment for the story itself, deep red brush
+   strokes for name tags and the active page, small red seal stamps, and a
+   Japanese-print serif for titles. Everything here is drawn with CSS: the
+   paper grain is generated noise, the torn edges and brush strokes are
+   clip-path shapes. No pictures or logos are used.
+   ===================================================================== */
+:root[data-theme='cursed'] {
+  --bg: #0c0909;
+  --bg-sidebar: #110d0c;
+  --surface: #161110;
+  --surface-hover: #1e1716;
+  --surface-raised: #241b19;
+  --border: #2e2321;
+  --border-strong: #46332f;
+  --border-hover: #64463f;
+  --text: #efe5d6;
+  --text-muted: #b5a594;
+  --text-faint: #7b6b5e;
+  --accent: #e0483e;
+  --accent-strong: #a81f1c;
+  --accent-2: #e2c48e;           /* old gold, for small highlights */
+  --accent-soft: rgba(224, 72, 62, 0.14);
+  --accent-border: rgba(224, 72, 62, 0.5);
+  --on-accent: #fff4ea;
+  --danger: #e2453c;
+  --danger-soft: rgba(226, 69, 60, 0.13);
+  --seal: #c4241d;               /* talisman red */
+  --speech: #f1dcb6;
+  --warning: #e6b04f;
+  --shadow: rgba(0, 0, 0, 0.65);
+  --backdrop: rgba(6, 3, 3, 0.72);
+  --radius: 3px;
+  --radius-small: 2px;
+  --heading-font: 'Shippori Mincho', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+
+  /* Parchment pieces, reused below. */
+  --ink: #2a1c14;
+  --ink-soft: #5b4433;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-stains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.03' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0 0.15 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  --paper:
+    var(--paper-grain),
+    var(--paper-stains),
+    radial-gradient(120% 140% at 50% 45%, #efe3c9 45%, #e1cfa9 80%, #c9b084 100%);
+  --torn: polygon(0% 0px, 3.8% 3.7px, 7.7% 1.2px, 11.5% 0.8px, 15.4% 2.9px, 19.2% 2.1px, 23.1% 1.3px, 26.9% 3px, 30.8% 3px, 34.6% 2.2px, 38.5% 2.7px, 42.3% 2.5px, 46.2% 3.3px, 50% 1px, 53.8% 1.5px, 57.7% 2.8px, 61.5% 2.8px, 65.4% 0.2px, 69.2% 2.7px, 73.1% 1.9px, 76.9% 3.7px, 80.8% 3.2px, 84.6% 0.5px, 88.5% 2.1px, 92.3% 3.7px, 96.2% 2.8px, 100% 2.6px, calc(100% - 2.3px) 16.7%, calc(100% - 3.6px) 33.3%, calc(100% - 3.6px) 50%, calc(100% - 1.5px) 66.7%, calc(100% - 1.3px) 83.3%, 100% calc(100% - 3.3px), 96.2% calc(100% - 1.3px), 92.3% calc(100% - 0.6px), 88.5% calc(100% - 1.2px), 84.6% calc(100% - 1.7px), 80.8% calc(100% - 1.2px), 76.9% calc(100% - 3.7px), 73.1% calc(100% - 2.2px), 69.2% calc(100% - 2.9px), 65.4% calc(100% - 3.5px), 61.5% calc(100% - 0.2px), 57.7% calc(100% - 1.1px), 53.8% calc(100% - 2.2px), 50% calc(100% - 2px), 46.2% calc(100% - 1.7px), 42.3% calc(100% - 0.8px), 38.5% calc(100% - 3.6px), 34.6% calc(100% - 0.2px), 30.8% calc(100% - 1.5px), 26.9% calc(100% - 1.4px), 23.1% calc(100% - 2.7px), 19.2% calc(100% - 3.7px), 15.4% calc(100% - 2.1px), 11.5% calc(100% - 0.7px), 7.7% calc(100% - 1.6px), 3.8% calc(100% - 1.1px), 0% calc(100% - 1.5px), 1.7px 83.3%, 1.3px 66.7%, 2.1px 50%, 2.5px 33.3%, 0.9px 16.7%);
+  --torn-2: polygon(0% 0px, 3.8% 0.1px, 7.7% 1.5px, 11.5% 2.2px, 15.4% 1px, 19.2% 0.1px, 23.1% 0.3px, 26.9% 2.5px, 30.8% 2.5px, 34.6% 2px, 38.5% 3.3px, 42.3% 3.8px, 46.2% 0.4px, 50% 3.2px, 53.8% 0.9px, 57.7% 0.7px, 61.5% 1.7px, 65.4% 0.7px, 69.2% 3.3px, 73.1% 2.1px, 76.9% 2.4px, 80.8% 3.2px, 84.6% 2.2px, 88.5% 1.6px, 92.3% 1.8px, 96.2% 0.5px, 100% 0.5px, calc(100% - 0.2px) 16.7%, calc(100% - 2.3px) 33.3%, calc(100% - 0.5px) 50%, calc(100% - 3.7px) 66.7%, calc(100% - 2.1px) 83.3%, 100% calc(100% - 0.1px), 96.2% calc(100% - 0.4px), 92.3% calc(100% - 3.7px), 88.5% calc(100% - 2.2px), 84.6% calc(100% - 2.2px), 80.8% calc(100% - 1.6px), 76.9% calc(100% - 3.2px), 73.1% calc(100% - 1.6px), 69.2% calc(100% - 2.7px), 65.4% calc(100% - 2.4px), 61.5% calc(100% - 2.5px), 57.7% calc(100% - 1.3px), 53.8% calc(100% - 3.9px), 50% calc(100% - 2.7px), 46.2% calc(100% - 2.1px), 42.3% calc(100% - 1.4px), 38.5% calc(100% - 1.1px), 34.6% calc(100% - 0.1px), 30.8% calc(100% - 2.5px), 26.9% calc(100% - 4px), 23.1% calc(100% - 1.9px), 19.2% calc(100% - 1.3px), 15.4% calc(100% - 1.1px), 11.5% calc(100% - 3.3px), 7.7% calc(100% - 0.8px), 3.8% calc(100% - 2.6px), 0% calc(100% - 3.6px), 1.6px 83.3%, 3.2px 66.7%, 2.4px 50%, 3.5px 33.3%, 1.4px 16.7%);
+  --brush: polygon(0 18%, 3px 0, 8% 0px, 16% 0.9px, 24% 0.6px, 32% 0.1px, 40% 1.7px, 48% 0.8px, 56% 1px, 64% 0.9px, 72% 0.9px, 80% 0.6px, calc(100% - 22px) 6%, 100% 12%, calc(100% - 14px) 30%, calc(100% - 4px) 42%, calc(100% - 18px) 58%, calc(100% - 8px) 72%, calc(100% - 26px) 88%, calc(100% - 34px) 100%, 80% calc(100% - 0.5px), 72% calc(100% - 1.8px), 64% calc(100% - 0.4px), 56% calc(100% - 1px), 48% calc(100% - 1.5px), 40% calc(100% - 2.1px), 32% calc(100% - 1px), 24% calc(100% - 0.2px), 16% calc(100% - 0.5px), 8% calc(100% - 1.8px), 2px 100%, 0 80%, 3px 60%, 0 40%);
+  --brush-red: var(--paper-grain), linear-gradient(180deg, #b3241f, #8a1513 60%, #6e0f0e);
+  --brush-ink: var(--paper-grain), linear-gradient(180deg, #2a2120, #161111);
+}
+
+/* The page behind everything: plain ink, a little warmth in the corners. */
+[data-theme='cursed'] .content {
+  background:
+    radial-gradient(55rem 28rem at 100% 0%, rgba(150, 30, 26, 0.12), transparent 70%),
+    radial-gradient(45rem 26rem at 0% 100%, rgba(150, 30, 26, 0.08), transparent 70%),
+    var(--bg);
+}
+[data-theme='cursed'] .titlebar { background: #080606; border-bottom-color: #2a1614; }
+
+/* ---------------------------------------------------- parchment sidebar */
+[data-theme='cursed'] .sidebar {
+  /* Dark text on paper: the sidebar gets its own text colours. */
+  --text: var(--ink);
+  --text-muted: #4a372a;
+  --text-faint: #8b7560;
+  --border: rgba(60, 38, 24, 0.28);
+  --surface-hover: rgba(90, 55, 30, 0.12);
+  background:
+    var(--paper-grain),
+    var(--paper-stains),
+    linear-gradient(90deg, #dccaa4, #e6d7b7 40%, #d6c29a);
+  border-right: 2px solid #1a100c;
+  box-shadow: inset -6px 0 12px -6px rgba(40, 20, 10, 0.45);
+}
+[data-theme='cursed'] .brand-mark {
+  background: var(--seal);
+  color: #fff1e6;
+  border-radius: 2px;
+  font-family: var(--heading-font);
+  box-shadow: inset 0 0 0 2px rgba(255, 236, 220, 0.35), 0 0 0 1px #6e0f0e;
+  transform: rotate(-4deg);
+}
+[data-theme='cursed'] .sidebar-brand {
+  font-family: var(--heading-font);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+[data-theme='cursed'] .nav-item { color: var(--text-muted); font-weight: 500; }
+[data-theme='cursed'] .nav-item:disabled { color: var(--text-faint); }
+/* The open universe and the active page get a red brush stroke. */
+[data-theme='cursed'] .sidebar-universe,
+[data-theme='cursed'] .nav-item.active {
+  background: var(--brush-red);
+  clip-path: var(--brush);
+  color: #fbeee0;
+  border-radius: 0;
+}
+[data-theme='cursed'] .nav-item.active { padding-right: 1.6rem; }
+[data-theme='cursed'] .nav-item.active:hover:not(:disabled) { background: var(--brush-red); color: #fff; }
+[data-theme='cursed'] .sidebar-universe {
+  margin: 0.15rem -0.6rem 0.35rem;
+  padding: 0.55rem 1.3rem 0.6rem 0.9rem;
+  font-family: var(--heading-font);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+[data-theme='cursed'] .sidebar-universe .monogram {
+  border-radius: 50%;
+  background: #f3e2c8;
+  color: #8a1513;
+  box-shadow: 0 0 0 2px #6e0f0e, 0 0 0 3px #f3e2c8;
+}
+[data-theme='cursed'] .nav-badge { color: #fbeee0; background: var(--seal); border-color: transparent; }
+[data-theme='cursed'] .sidebar-section + .sidebar-section { border-top: 1px solid rgba(40, 24, 14, 0.3); }
+[data-theme='cursed'] .sidebar ::-webkit-scrollbar-thumb { background: rgba(60, 38, 24, 0.35); }
+
+/* ---------------------------------------------------------- headings */
+[data-theme='cursed'] .screen-header h1 { font-weight: 700; letter-spacing: 0.02em; }
+[data-theme='cursed'] .screen-header h1::after {
+  content: '';
+  display: block;
+  width: 5.5rem;
+  height: 6px;
+  margin-top: 0.45rem;
+  background: var(--brush-red);
+  clip-path: var(--brush);
+}
+[data-theme='cursed'] .eyebrow { color: var(--accent); letter-spacing: 0.14em; }
+[data-theme='cursed'] .panel-title,
+[data-theme='cursed'] .modal-title,
+[data-theme='cursed'] .empty-state h2,
+[data-theme='cursed'] .universe-card-title h3,
+[data-theme='cursed'] .chat-header-title h2,
+[data-theme='cursed'] .chat-list-header h2 { font-family: var(--heading-font); letter-spacing: 0.02em; }
+
+/* ---------------------------------------------------- panels and controls */
+/* Cards stay dark (easier to read forms on), with a thin red brush line on top. */
+[data-theme='cursed'] .panel,
+[data-theme='cursed'] .universe-card,
+[data-theme='cursed'] .proposal,
+[data-theme='cursed'] .record,
+[data-theme='cursed'] .modal {
+  background-image: linear-gradient(90deg, rgba(196, 36, 29, 0.85), rgba(196, 36, 29, 0.3) 45%, transparent 80%);
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+}
+[data-theme='cursed'] .universe-card:hover,
+[data-theme='cursed'] .universe-card.is-open { box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(150, 30, 26, 0.16); }
+[data-theme='cursed'] .button {
+  background: #120d0c;
+  border-color: #4a3731;
+  color: var(--text);
+}
+[data-theme='cursed'] .button:hover:not(:disabled) { border-color: #7a5248; background: #1b1312; }
+[data-theme='cursed'] .button.primary {
+  background: var(--brush-red);
+  border-color: #c23a30;
+  color: #fff4ea;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 200, 0.12);
+}
+[data-theme='cursed'] .button.primary:hover:not(:disabled) { background: var(--paper-grain), linear-gradient(180deg, #c92c25, #9c1a17); border-color: #e0483e; }
+[data-theme='cursed'] .input:focus { border-color: #a8372e; box-shadow: 0 0 0 3px rgba(196, 36, 29, 0.18); }
+[data-theme='cursed'] .tab.active { border-bottom-color: var(--seal); }
+[data-theme='cursed'] .chat-list-item.active { background: rgba(196, 36, 29, 0.14); box-shadow: inset 3px 0 0 var(--seal); }
+
+/* ------------------------------------------------------------- chat */
+/* Red frame lines above and below the story, like the edges of a scroll. */
+[data-theme='cursed'] .chat-header { border-bottom: 1px solid rgba(196, 36, 29, 0.55); box-shadow: 0 3px 0 -2px rgba(196, 36, 29, 0.25); }
+[data-theme='cursed'] .chat-header-title h2 { font-size: 1.08rem; }
+[data-theme='cursed'] .chat-messages { gap: 1.1rem; max-width: 52rem; }
+[data-theme='cursed'] .composer { max-width: 52rem; border-top: 1px solid rgba(196, 36, 29, 0.45); padding-top: 0.9rem; }
+[data-theme='cursed'] .composer-input {
+  background: #0a0707;
+  border: 1px solid #7a2420;
+  box-shadow: inset 0 0 0 3px #0a0707, inset 0 0 0 4px rgba(196, 36, 29, 0.25);
+  padding: 0.7rem 0.9rem;
+}
+[data-theme='cursed'] .composer .button.primary {
+  clip-path: var(--brush);
+  border: 0;
+  padding: 0.6rem 1.9rem 0.6rem 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+}
+
+/* Each message: no hover box; the name sits on a brush-stroke tag above the paper. */
+[data-theme='cursed'] .message { padding: 0.2rem 0.25rem; gap: 0.75rem; }
+[data-theme='cursed'] .message:hover { background: transparent; }
+[data-theme='cursed'] .message .avatar {
+  width: 2.3rem; height: 2.3rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #1a100c, 0 0 0 2px #8a1513;
+  margin-top: 0.05rem;
+}
+/* The narrator's tag already says who is talking, so its letter badge is hidden. */
+[data-theme='cursed'] .message.narrator-voice > .avatar { display: none; }
+[data-theme='cursed'] .message-meta { margin-bottom: 0; }
+[data-theme='cursed'] .message-name,
+[data-theme='cursed'] .narration-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  min-width: 7rem;
+  padding: 0.22rem 2.2rem 0.24rem 0.55rem;
+  background: var(--brush-red);
+  clip-path: var(--brush);
+  color: #fbeee0;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* A small seal mark at the start of each tag. */
+[data-theme='cursed'] .message-name::before,
+[data-theme='cursed'] .narration-speaker::before {
+  content: '';
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fbeee0 0 22%, transparent 24% 46%, #fbeee0 48% 58%, transparent 60%);
+  opacity: 0.9;
+}
+/* The narrator's tag is black ink instead of red. */
+[data-theme='cursed'] .message.narrator-voice .message-name,
+[data-theme='cursed'] .narration-block.narrator .narration-speaker { background: var(--brush-ink); }
+[data-theme='cursed'] .message.narrator-voice .message-name::before,
+[data-theme='cursed'] .narration-block.narrator .narration-speaker::before {
+  background: radial-gradient(circle, #c4241d 0 30%, transparent 32% 46%, #c4241d 48% 60%, transparent 62%);
+}
+
+/* Your messages sit on the right, on a deep red panel. */
+[data-theme='cursed'] .message.user { flex-direction: row-reverse; }
+[data-theme='cursed'] .message.user .message-body { display: flex; flex-direction: column; align-items: flex-end; }
+[data-theme='cursed'] .message.user .message-meta { flex-direction: row-reverse; }
+[data-theme='cursed'] .message.user .message-actions { margin-left: 0; margin-right: auto; }
+[data-theme='cursed'] .message.user .message-name { color: #fbeee0; }
+[data-theme='cursed'] .message-body { max-width: 90%; }
+[data-theme='cursed'] .message-edit { width: 100%; }
+
+/* The paper panels. The paper is drawn on a layer behind the text (::before) so the
+   torn-edge cut doesn't also cut the name tag that overlaps its top edge. The dark
+   edge and shadow sit on the wrapper, because clip-path would cut them off too. */
+[data-theme='cursed'] .message .message-text:not(:has(.narration)),
+[data-theme='cursed'] .narration-content {
+  --paper-top: 0px;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.8rem 2.9rem 0.85rem 1.05rem;
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-weight: 500;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+[data-theme='cursed'] .message .message-text:not(:has(.narration))::before,
+[data-theme='cursed'] .narration-content::before {
+  content: '';
+  position: absolute;
+  inset: var(--paper-top) 0 0 0;
+  z-index: -1;
+  background: var(--paper);
+  clip-path: var(--torn);
+}
+[data-theme='cursed'] .narration-block:nth-child(even) .narration-content::before { clip-path: var(--torn-2); }
+[data-theme='cursed'] .message .message-text:not(:has(.narration)),
+[data-theme='cursed'] .narration-block {
+  filter: drop-shadow(0 0 0.6px #1a0f0a) drop-shadow(0 0 0.6px #1a0f0a) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+/* The message's own tag (Narrator, or your name) overlaps the top of the first paper. */
+[data-theme='cursed'] .message-meta { position: relative; z-index: 2; margin-bottom: -0.7rem; }
+[data-theme='cursed'] .message .message-text:not(:has(.narration)),
+[data-theme='cursed'] .narration-block:first-child .narration-content:not(:has(> .narration-speaker)) { padding-top: 1.15rem; }
+/* A character's tag sits inside its paper block, half over the top edge. */
+[data-theme='cursed'] .narration-content:has(> .narration-speaker) { --paper-top: 0.75rem; padding-top: 0; }
+/* The red seal stamp on the right of each piece of paper. */
+[data-theme='cursed'] .message .message-text:not(:has(.narration))::after,
+[data-theme='cursed'] .narration-content::after {
+  content: '記\A録';
+  white-space: pre;
+  position: absolute;
+  right: 0.7rem;
+  top: calc(var(--paper-top) + 0.65rem);
+  padding: 0.2rem 0.16rem 0.16rem;
+  font-family: 'Yu Mincho', 'MS Mincho', 'Shippori Mincho', serif;
+  font-weight: 700;
+  font-size: 0.74rem;
+  line-height: 1.08;
+  color: #b3241f;
+  border: 2px solid #b3241f;
+  outline: 1px solid rgba(179, 36, 31, 0.55);
+  outline-offset: 1px;
+  border-radius: 2px;
+  opacity: 0.72;
+  transform: rotate(3deg);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+[data-theme='cursed'] .message-text em,
+[data-theme='cursed'] .narration-action { color: var(--ink-soft); }
+[data-theme='cursed'] .message-text .speech,
+[data-theme='cursed'] .narration-block.character .speech { color: #3a1a12; font-weight: 600; }
+
+/* Your panel: deep red, light text, a round seal instead of the square stamp. */
+[data-theme='cursed'] .message.user .message-text { color: #fbeee0; padding-right: 3.6rem; }
+[data-theme='cursed'] .message.user .message-text::before {
+  background: var(--paper-grain), radial-gradient(120% 160% at 40% 40%, #8e1a17 40%, #6c0f0e 85%, #4f0a09);
+}
+[data-theme='cursed'] .message.user .message-text::after {
+  content: '記';
+  top: 50%;
+  right: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  font-size: 0.85rem;
+  color: #e9a28f;
+  border-color: #d2675a;
+  outline-color: rgba(210, 103, 90, 0.55);
+  border-radius: 50%;
+  outline-offset: 2px;
+  transform: translateY(-50%) rotate(-8deg);
+  mix-blend-mode: normal;
+  opacity: 0.7;
+}
+[data-theme='cursed'] .message.user .message-text em,
+[data-theme='cursed'] .message.user .message-text .narration-action { color: #e9b9a6; }
+[data-theme='cursed'] .message.user .message-text .speech { color: #fff4ea; font-weight: 500; }
+
+/* Narrated replies: each part is its own piece of paper with its own tag. */
+[data-theme='cursed'] .message.narrator-voice .message-text { white-space: normal; }
+[data-theme='cursed'] .narration { gap: 0.9rem; }
+[data-theme='cursed'] .narration-block.character { border-left: 0; padding-left: 0; }
+[data-theme='cursed'] .narration-speaker { margin: 0 0 0.35rem -1.25rem; }
+/* Character portraits: square, in a dark frame with a red inner line, beside the paper. */
+[data-theme='cursed'] .narration-block.has-portrait { column-gap: 0.85rem; }
+[data-theme='cursed'] .narration-portrait-button { border-radius: 0; margin-top: 0; }
+[data-theme='cursed'] .narration-portrait {
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 0;
+  border: 0;
+  box-shadow: 0 0 0 2px #8a1513, 0 0 0 4px #120c0b, 0 0 0 5px #5a3d34;
+}
+
+/* =====================================================================
+   Neon Grid — cyberpunk.
+   Near-black with a warm red tint, electric cyan, a warning-red second
+   colour for frame lines, gold for your own messages, a faint grid behind
+   the pages and a squared-off techy font for labels.
+   ===================================================================== */
+:root[data-theme='neon'] {
+  --bg: #0a0809;
+  --bg-sidebar: #0c0a0c;
+  --surface: #0f1215;
+  --surface-hover: #141a1e;
+  --surface-raised: #172025;
+  --border: #1d2a2f;
+  --border-strong: #2a3d44;
+  --border-hover: #2f7d86;
+  --text: #e4f0ff;
+  --text-muted: #8798b3;
+  --text-faint: #56657f;
+  --accent: #19e6ff;
+  --accent-strong: #00c3dc;
+  --accent-2: #ff4b4b;          /* warning red: frame lines and small marks */
+  --gold: #f4c04f;              /* your own messages */
+  --accent-soft: rgba(25, 230, 255, 0.1);
+  --accent-border: rgba(25, 230, 255, 0.5);
+  --on-accent: #02151a;         /* dark text on bright cyan reads better than white */
+  --danger: #ff3d71;
+  --danger-soft: rgba(255, 61, 113, 0.12);
+  --ok: #37f0a2;
+  --warning: #ffd23f;
+  --speech: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --backdrop: rgba(2, 4, 10, 0.72);
+  --radius: 3px;
+  --radius-small: 2px;
+  --heading-font: 'Chakra Petch', 'Bahnschrift', 'Segoe UI', sans-serif;
+}
+
+/* A faint blueprint grid behind every page. */
+[data-theme='neon'] .content {
+  background:
+    linear-gradient(rgba(25, 230, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(25, 230, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(70rem 35rem at 100% 0%, rgba(255, 75, 75, 0.07), transparent 70%),
+    var(--bg);
+}
+/* Very faint scanlines over the whole window (they don't move). */
+[data-theme='neon'] .app { position: relative; }
+[data-theme='neon'] .app::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+}
+/* A neon line under the title bar, cyan into red. */
+[data-theme='neon'] .titlebar {
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 rgba(25, 230, 255, 0.25);
+  background: linear-gradient(90deg, rgba(25, 230, 255, 0.07), transparent 40%, rgba(255, 75, 75, 0.08)), var(--bg);
+}
+[data-theme='neon'] .brand-mark {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  font-family: var(--heading-font);
+  box-shadow: 0 0 10px rgba(25, 230, 255, 0.35), inset 0 0 8px rgba(25, 230, 255, 0.2);
+  text-shadow: 0 0 6px rgba(25, 230, 255, 0.7);
+}
+[data-theme='neon'] .sidebar-brand { font-family: var(--heading-font); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.95rem; }
+[data-theme='neon'] .nav-item,
+[data-theme='neon'] .tab,
+[data-theme='neon'] .button,
+[data-theme='neon'] .field-label,
+[data-theme='neon'] .eyebrow,
+[data-theme='neon'] .stat-label,
+[data-theme='neon'] .narration-speaker { font-family: var(--heading-font); letter-spacing: 0.04em; }
+[data-theme='neon'] .nav-item.active {
+  background: linear-gradient(90deg, rgba(25, 230, 255, 0.12), transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+  color: #f2fbff;
+}
+[data-theme='neon'] .eyebrow { color: var(--accent-2); letter-spacing: 0.2em; }
+[data-theme='neon'] .screen-header h1 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 18px rgba(25, 230, 255, 0.25);
+}
+[data-theme='neon'] .panel-title,
+[data-theme='neon'] .modal-title,
+[data-theme='neon'] .empty-state h2,
+[data-theme='neon'] .universe-card-title h3,
+[data-theme='neon'] .chat-header-title h2,
+[data-theme='neon'] .chat-list-header h2 {
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+/* Panels and cards get a small glowing corner bracket, top left. */
+[data-theme='neon'] .panel,
+[data-theme='neon'] .universe-card,
+[data-theme='neon'] .proposal,
+[data-theme='neon'] .record {
+  position: relative;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent));
+  background-size: 16px 2px, 2px 16px;
+  background-position: 0 0, 0 0;
+  background-repeat: no-repeat;
+}
+[data-theme='neon'] .universe-card:hover,
+[data-theme='neon'] .universe-card.is-open { border-color: var(--accent-border); box-shadow: 0 0 18px rgba(25, 230, 255, 0.1); }
+[data-theme='neon'] .button.primary { box-shadow: 0 0 14px rgba(25, 230, 255, 0.3); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+[data-theme='neon'] .button.primary:hover:not(:disabled) { box-shadow: 0 0 20px rgba(25, 230, 255, 0.45); }
+[data-theme='neon'] .button.danger { box-shadow: 0 0 12px rgba(255, 61, 113, 0.3); }
+[data-theme='neon'] .input:focus { box-shadow: 0 0 0 1px var(--accent), 0 0 14px rgba(25, 230, 255, 0.2); }
+[data-theme='neon'] .tab.active { border-bottom-color: var(--accent); text-shadow: 0 0 8px rgba(25, 230, 255, 0.5); }
+[data-theme='neon'] .pill { border-radius: 2px; }
+[data-theme='neon'] .message-name { font-family: var(--heading-font); letter-spacing: 0.05em; }
+[data-theme='neon'] .monogram { border-radius: 2px; }
+[data-theme='neon'] .modal { border-color: var(--accent-border); box-shadow: 0 0 30px rgba(25, 230, 255, 0.12), 0 24px 60px var(--shadow); }
+[data-theme='neon'] ::-webkit-scrollbar-thumb { background: #1e3a4a; }
+
+/* ---------------------------------------- Neon Grid: chats as text messages
+   Every reply becomes an angled "text bubble": teal with cyan text for the
+   narrator and characters, gold for you. Shapes are cut with clip-path; the
+   thin border is the bubble's own background showing round a slightly
+   smaller inner layer (::before), so the cut corner keeps its border too. */
+[data-theme='neon'] {
+  --cut: 11px;
+  --bubble-teal: #0b2a2e;
+  --bubble-teal-line: #35c9d3;
+  --bubble-teal-text: #8eeff5;
+  --bubble-narrator: #0c1d22;
+  --bubble-narrator-line: #23727b;
+  --bubble-gold: #2e2108;
+  --bubble-gold-line: #e0ac3e;
+  --bubble-gold-text: #f7cf6b;
+}
+
+/* The message area gets a red frame line down the right and along the bottom. */
+[data-theme='neon'] .chat-messages {
+  gap: 0.9rem;
+  padding-right: 2rem;
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-right: 2px solid rgba(255, 75, 75, 0.75);
+}
+[data-theme='neon'] .composer { border-top: 1px solid rgba(255, 75, 75, 0.55); padding-top: 0.9rem; }
+
+/* Chat header: condensed caps with a glowing two-part underline. */
+[data-theme='neon'] .chat-header { border-bottom-color: rgba(25, 230, 255, 0.18); }
+[data-theme='neon'] .chat-header-title h2 {
+  color: var(--accent);
+  font-size: 1.1rem;
+  padding-bottom: 0.2rem;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 100% / 55% 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) calc(55% + 8px) 100% / calc(45% - 8px) 2px no-repeat;
+  filter: drop-shadow(0 0 4px rgba(25, 230, 255, 0.45));
+}
+
+/* Messages: no hover box, names in small caps above each bubble. */
+[data-theme='neon'] .message { padding: 0.15rem 0.25rem; gap: 0.65rem; }
+[data-theme='neon'] .message:hover { background: transparent; }
+[data-theme='neon'] .message .avatar { border-radius: 2px; box-shadow: 0 0 0 1px var(--bubble-teal-line); }
+[data-theme='neon'] .message.user .avatar { box-shadow: 0 0 0 1px var(--bubble-gold-line); }
+[data-theme='neon'] .message-name {
+  text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--bubble-teal-line);
+}
+[data-theme='neon'] .message.user .message-name { color: var(--bubble-gold-line); }
+
+/* Your messages sit on the right. */
+[data-theme='neon'] .message.user { flex-direction: row-reverse; }
+[data-theme='neon'] .message.user .message-body { display: flex; flex-direction: column; align-items: flex-end; }
+[data-theme='neon'] .message.user .message-meta { flex-direction: row-reverse; }
+[data-theme='neon'] .message.user .message-actions { margin-left: 0; margin-right: auto; }
+[data-theme='neon'] .message-body { max-width: 88%; }
+[data-theme='neon'] .message-edit { width: 100%; }
+
+/* The bubbles themselves. The glow sits on the wrapper because clip-path would cut it off. */
+[data-theme='neon'] .message .message-text { filter: drop-shadow(0 0 5px rgba(53, 201, 211, 0.22)); }
+[data-theme='neon'] .message.user .message-text { filter: drop-shadow(0 0 5px rgba(224, 172, 62, 0.22)); }
+[data-theme='neon'] .message .message-text:not(:has(.narration)),
+[data-theme='neon'] .narration-block {
+  --fill: var(--bubble-teal);
+  --line: var(--bubble-teal-line);
+  --shape: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.55rem 0.85rem 0.6rem 0.9rem;
+  background: var(--line);
+  clip-path: var(--shape);
+  color: var(--bubble-teal-text);
+  font-family: var(--heading-font);
+  font-weight: 500;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+[data-theme='neon'] .message .message-text:not(:has(.narration))::before,
+[data-theme='neon'] .narration-block::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%), var(--fill);
+  clip-path: var(--shape);
+}
+/* Gold bubbles for you, cut on the other side. */
+[data-theme='neon'] .message.user .message-text {
+  --fill: var(--bubble-gold);
+  --line: var(--bubble-gold-line);
+  --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  color: var(--bubble-gold-text);
+}
+[data-theme='neon'] .message.user .message-text em,
+[data-theme='neon'] .message.user .message-text .narration-action { color: #c89b45; }
+[data-theme='neon'] .message.user .message-text .speech { color: #fff1cc; }
+
+/* Narrated replies: each part (narrator, then each character) is its own bubble, stacked like texts. */
+[data-theme='neon'] .message.narrator-voice .message-text { white-space: normal; }
+[data-theme='neon'] .narration { gap: 0.45rem; }
+[data-theme='neon'] .message.narrator-voice .message-text:not(:has(.narration)),
+[data-theme='neon'] .narration-block.narrator {
+  --fill: var(--bubble-narrator);
+  --line: var(--bubble-narrator-line);
+  color: #a9e4ea;
+}
+[data-theme='neon'] .narration-block.character { border-left: 0; padding-left: 0.9rem; }
+[data-theme='neon'] .narration-block.character .narration-speaker { color: var(--accent); }
+[data-theme='neon'] .narration-block.character .speech { color: #ffffff; font-weight: 500; }
+[data-theme='neon'] .narration-speaker { font-size: 0.68rem; letter-spacing: 0.14em; color: var(--bubble-narrator-line); }
+[data-theme='neon'] .narration-action,
+[data-theme='neon'] .message-text em { color: #5fb9c0; }
+[data-theme='neon'] .message-text .speech { color: #ffffff; }
+
+/* Composer: angled box like the bubbles. */
+[data-theme='neon'] .composer-input {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  background: #0b1416;
+  border-color: var(--bubble-teal-line);
+  font-family: var(--heading-font);
+}
+[data-theme='neon'] .chat-list-item.active { background: rgba(25, 230, 255, 0.08); box-shadow: inset 2px 0 0 var(--accent-2); }
+
+/* Panels and cards: a small cut on the bottom-right corner, drawn over the frame. */
+[data-theme='neon'] .panel::after,
+[data-theme='neon'] .universe-card::after,
+[data-theme='neon'] .proposal::after,
+[data-theme='neon'] .record::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--accent-2) calc(50% - 1px), var(--accent-2) calc(50% + 0.5px), var(--bg) calc(50% + 0.5px));
+}
+
+/* ------------------------------------------------- theme picker (Settings) */
+.theme-picker { margin-top: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.75rem; margin-bottom: 1.1rem; }
+.theme-option {
+  display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg);
+  cursor: pointer; text-align: left;
+}
+.theme-option:hover { border-color: var(--border-hover); }
+.theme-option.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.theme-option-name { font-weight: 600; font-size: 0.9rem; }
+.theme-option-sub { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+/* A tiny painted preview of each theme, using fixed colours so it looks the same whichever theme is on. */
+.theme-swatch {
+  position: relative; height: 3.4rem; border-radius: 3px; overflow: hidden;
+  display: grid; grid-template-columns: 28% 1fr;
+}
+.theme-swatch i { display: block; }
+.theme-swatch b { position: absolute; left: 36%; height: 4px; border-radius: 2px; }
+.theme-swatch b:nth-of-type(1) { top: 0.7rem; width: 34%; }
+.theme-swatch b:nth-of-type(2) { top: 1.45rem; width: 50%; opacity: 0.45; }
+.theme-swatch b:nth-of-type(3) { top: 2.2rem; width: 22%; height: 0.55rem; }
+.swatch-midnight { background: #15181e; }
+.swatch-midnight i { background: #111318; }
+.swatch-midnight b { background: #e4e6eb; }
+.swatch-midnight b:nth-of-type(3) { background: #6f82f5; }
+.swatch-cursed { background: radial-gradient(circle at 100% 0%, rgba(150, 30, 26, 0.35), transparent 60%), #0c0909; }
+.swatch-cursed i { background: linear-gradient(90deg, #dccaa4, #e6d7b7); box-shadow: inset -2px 0 0 #1a100c; }
+.swatch-cursed b { background: #e9dcc0; height: 0.5rem; }
+.swatch-cursed b:nth-of-type(1) { background: linear-gradient(180deg, #b3241f, #6e0f0e); height: 0.35rem; top: 0.45rem; width: 22%; }
+.swatch-cursed b:nth-of-type(2) { opacity: 1; top: 1.05rem; height: 0.8rem; width: 52%; }
+.swatch-cursed b:nth-of-type(3) { background: #8e1a17; left: auto; right: 10%; top: 2.2rem; width: 30%; }
+.swatch-neon {
+  background:
+    linear-gradient(rgba(25, 230, 255, 0.12) 1px, transparent 1px) 0 0 / 10px 10px,
+    linear-gradient(90deg, rgba(25, 230, 255, 0.12) 1px, transparent 1px) 0 0 / 10px 10px,
+    #0f1215;
+}
+.swatch-neon i { background: #080b12; box-shadow: inset 2px 0 0 #19e6ff; }
+.swatch-neon b { background: #e4f0ff; }
+.swatch-neon b:nth-of-type(3) { background: #19e6ff; box-shadow: 0 0 8px #19e6ff; }
+.swatch-neon b:nth-of-type(2) { background: #f4c04f; opacity: 0.8; }
+.swatch-neon::after { content: ''; position: absolute; right: 6px; top: 6px; bottom: 6px; width: 2px; background: #ff4b4b; }

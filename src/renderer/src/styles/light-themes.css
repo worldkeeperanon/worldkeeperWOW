@@ -1,0 +1,43 @@
+/* Worldkeeper — shared fixes for the light themes (Sakura Academy and Pastel Circus).
+   The rest of the app was designed on dark backgrounds, so a few colours are written
+   straight into the other stylesheets (light pastel text for memory kinds, light
+   per-character name colours). On a light page those would be hard to read, so here
+   they get darker versions. Each light theme's own look is in sakura.css / circus.css. */
+
+:root:is([data-theme='sakura'], [data-theme='circus']) { color-scheme: light; }
+
+/* Memory kind labels: same hues, darker text. */
+:is([data-theme='sakura'], [data-theme='circus']) .kind-character { background: rgba(98, 116, 222, 0.14); color: #4153b8; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-location { background: rgba(52, 168, 112, 0.15); color: #1f7a4f; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-faction { background: rgba(214, 156, 40, 0.17); color: #8a5c00; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-relationship { background: rgba(226, 92, 150, 0.14); color: #b32c6b; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-event { background: rgba(60, 150, 210, 0.15); color: #1f6a9c; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-world_state { background: rgba(140, 104, 226, 0.15); color: #6343b5; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-knowledge { background: rgba(110, 120, 140, 0.15); color: #4c5566; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-thread { background: rgba(232, 108, 74, 0.15); color: #b0441f; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-lore { background: rgba(190, 140, 50, 0.16); color: #85590c; }
+:is([data-theme='sakura'], [data-theme='circus']) .kind-bond { background: rgba(226, 92, 140, 0.15); color: #ad2f62; }
+:is([data-theme='sakura'], [data-theme='circus']) .pill.thread-status.open { background: rgba(232, 108, 74, 0.15); color: #b0441f; }
+:is([data-theme='sakura'], [data-theme='circus']) .warn-text { color: #a8690a; }
+
+/* Per-character colours (a universe's monogram, a character's name in a story, the
+   backlog in visual novel mode): pastel backgrounds, darker letters. */
+:is([data-theme='sakura'], [data-theme='circus']) .monogram {
+  background: hsl(var(--hue) 70% 92%);
+  color: hsl(var(--hue) 45% 38%);
+  border-color: hsl(var(--hue) 50% 80%);
+}
+:is([data-theme='sakura'], [data-theme='circus']) .narration-block.character .narration-speaker { color: hsl(var(--hue) 50% 40%); }
+:is([data-theme='sakura'], [data-theme='circus']) .narration-block.character .speech { color: hsl(var(--hue) 45% 30%); }
+:is([data-theme='sakura'], [data-theme='circus']) .narration-block.character { border-left-color: hsl(var(--hue) 55% 70%); }
+:is([data-theme='sakura'], [data-theme='circus']) .vn-log-name { color: hsl(var(--hue) 50% 40%); }
+:is([data-theme='sakura'], [data-theme='circus']) .vn-silhouette {
+  background:
+    radial-gradient(60% 40% at 50% 22%, hsl(var(--hue) 60% 86% / 0.95), transparent 72%),
+    linear-gradient(180deg, hsl(var(--hue) 45% 80%), hsl(var(--hue) 40% 68%) 80%);
+  box-shadow: inset 0 0 0 2px hsl(var(--hue) 60% 96% / 0.8), 0 10px 30px var(--shadow);
+}
+:is([data-theme='sakura'], [data-theme='circus']) .vn-silhouette span { color: hsl(var(--hue) 50% 36% / 0.8); }
+:is([data-theme='sakura'], [data-theme='circus']) .vn-sprite { filter: brightness(0.82) saturate(0.7); }
+:is([data-theme='sakura'], [data-theme='circus']) .vn-cast.narrating .vn-sprite { filter: brightness(0.95) saturate(0.9); }
+:is([data-theme='sakura'], [data-theme='circus']) .vn-sprite.speaking { filter: none; }

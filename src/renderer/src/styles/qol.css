@@ -1,0 +1,159 @@
+/* Chat quality-of-life tools: Continue / Impersonate, search and bookmarks,
+   Prompt preview and the shortcut list. Colours come from the theme variables,
+   so every theme gets them without its own rules (a few theme touches at the end). */
+
+/* ------------------------------------------------------------ header */
+.chat-main { position: relative; }
+.header-tools { display: flex; align-items: center; gap: 0.1rem; padding: 0 0.15rem; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+.icon-button.active { color: var(--accent); background: var(--accent-soft); }
+.icon-button { position: relative; }
+.icon-count {
+  position: absolute; top: -2px; right: -3px; min-width: 1rem; height: 1rem; padding: 0 0.22rem;
+  border-radius: 999px; background: var(--accent-strong); color: var(--on-accent);
+  font-size: 0.62rem; font-weight: 600; line-height: 1rem; text-align: center; pointer-events: none;
+}
+/* The header got four more buttons: keep room for the chat's title. */
+.chat-header .header-actions { gap: 0.45rem; }
+.chat-header-title { min-width: 6.5rem; flex: 1 1 6.5rem; }
+@media (max-width: 1700px) {
+  .chat-header-title > .muted { display: none; }
+}
+
+/* ------------------------------------------------------------ composer */
+.composer-box { position: relative; flex: 1; display: flex; min-width: 0; }
+.composer-box .composer-input { width: 100%; padding-bottom: 1.3rem; }
+.composer-tokens {
+  position: absolute; right: 0.6rem; bottom: 0.35rem; font-size: 0.7rem; color: var(--text-faint);
+  pointer-events: none; font-variant-numeric: tabular-nums;
+}
+.composer-tools { display: flex; flex-direction: column; gap: 0.3rem; }
+.composer-tools .button { justify-content: flex-start; white-space: nowrap; }
+.composer.impersonating .composer-input,
+.vn-input-row.impersonating .composer-input {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  animation: impersonate-pulse 1.6s ease-in-out infinite;
+}
+@keyframes impersonate-pulse { 50% { box-shadow: 0 0 0 5px var(--accent-soft); } }
+.vn-input-tools { display: flex; flex-direction: column; gap: 0.2em; }
+
+/* ------------------------------------------------------------ messages */
+.message-bookmarked {
+  display: inline-flex; align-items: center; justify-content: center; padding: 0.1rem; border: 0; background: none;
+  color: var(--accent); cursor: pointer;
+}
+.message-bookmarked svg { fill: currentColor; }
+.message-slot.flash > .message { animation: message-flash 1.8s ease-out; border-radius: var(--radius); }
+@keyframes message-flash {
+  0%, 25% { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-border); }
+  100% { background: transparent; box-shadow: 0 0 0 2px transparent; }
+}
+.vn-tools .icon-button.active svg { fill: currentColor; }
+.vn-log-bookmark { color: var(--accent); fill: currentColor; margin-right: 0.3rem; vertical-align: -1px; }
+
+/* ------------------------------------------------------------ search and bookmarks panel */
+.finder {
+  position: absolute; z-index: 30; top: 3.4rem; right: 1rem; width: min(26rem, calc(100% - 2rem));
+  max-height: min(34rem, calc(100% - 5rem)); display: flex; flex-direction: column;
+  background: var(--surface-raised); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: 0 14px 40px var(--shadow); overflow: hidden;
+}
+.finder-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.5rem 0 0.6rem; border-bottom: 1px solid var(--border); }
+.finder-tabs { display: flex; gap: 0.2rem; flex: 1; }
+.finder-tab {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.6rem; border: 0; border-bottom: 2px solid transparent;
+  background: none; color: var(--text-muted); font: inherit; font-size: 0.86rem; cursor: pointer;
+}
+.finder-tab:hover { color: var(--text); }
+.finder-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.finder-search { position: relative; padding: 0.6rem; border-bottom: 1px solid var(--border); }
+.finder-search .input { width: 100%; padding-left: 2rem; }
+.finder-search-icon { position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%); color: var(--text-faint); pointer-events: none; }
+.finder-list { overflow-y: auto; padding: 0.35rem; min-height: 4rem; }
+.finder-empty, .finder-count { padding: 0.5rem 0.45rem; margin: 0; }
+.finder-empty svg { vertical-align: -2px; }
+.finder-item {
+  display: flex; flex-direction: column; gap: 0.15rem; width: 100%; padding: 0.5rem 0.55rem; text-align: left;
+  background: none; border: 1px solid transparent; border-radius: var(--radius-small); color: var(--text); font: inherit; cursor: pointer;
+}
+.finder-item:hover { background: var(--surface-hover); border-color: var(--border); }
+.finder-item-meta { display: flex; align-items: center; gap: 0.45rem; }
+.finder-item-meta b { font-weight: 600; }
+.finder-item-text { color: var(--text-muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.finder-item-text mark { background: var(--accent-soft); color: var(--text); border-radius: 3px; padding: 0 1px; box-shadow: inset 0 -2px 0 var(--accent-border); }
+.finder-bookmark { position: relative; }
+.finder-bookmark .finder-item { padding-right: 3.6rem; }
+.finder-bookmark.elsewhere .finder-item-text { opacity: 0.75; }
+.finder-bookmark-icon { color: var(--accent); fill: currentColor; flex-shrink: 0; }
+.finder-bookmark-actions { position: absolute; top: 0.4rem; right: 0.4rem; display: flex; gap: 0.1rem; opacity: 0.45; }
+.finder-bookmark:hover .finder-bookmark-actions { opacity: 1; }
+.finder-bookmark-edit { display: flex; gap: 0.3rem; align-items: center; padding: 0.4rem; }
+.finder-bookmark-edit .input { flex: 1; }
+
+/* ------------------------------------------------------------ prompt preview */
+.prompt-preview > p:first-child { margin-top: 0; }
+.pp-meter-wrap { margin: 0.9rem 0 0.75rem; }
+.pp-meter-numbers { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.45rem; }
+.pp-meter-big { font-size: 1.35rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.pp-exact { margin-left: auto; }
+.pp-meter { display: flex; height: 0.9rem; border-radius: 999px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+.pp-meter.over { border-color: var(--danger); }
+.pp-seg { height: 100%; min-width: 2px; }
+.pp-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; margin-top: 0.55rem; }
+.pp-legend > span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.pp-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 2px; }
+.pp-seg.p1, .pp-dot.p1 { background: var(--accent); }
+.pp-seg.p2, .pp-dot.p2 { background: var(--accent-2); }
+.pp-seg.p3, .pp-dot.p3 { background: #4cc3b0; }
+.pp-seg.p4, .pp-dot.p4 { background: #e8b75a; }
+.pp-seg.p5, .pp-dot.p5 { background: #e87a9a; }
+.pp-seg.p6, .pp-dot.p6 { background: #6fb6ff; }
+.pp-seg.p7, .pp-dot.p7 { background: #9ad06b; }
+.pp-seg.p8, .pp-dot.p8 { background: #c99a6b; }
+.pp-seg.p9, .pp-dot.p9 { background: #b07de0; }
+.pp-seg.p10, .pp-dot.p10 { background: #7fd3e6; }
+.pp-seg.chat, .pp-dot.chat { background: var(--text-muted); }
+.pp-seg.free, .pp-dot.free { background: transparent; }
+.pp-dot.free { border: 1px solid var(--border-strong); }
+.pp-seg.reply, .pp-dot.reply {
+  background: repeating-linear-gradient(135deg, var(--border-strong) 0 4px, transparent 4px 8px);
+}
+.pp-facts { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; padding: 0.55rem 0.7rem; border-radius: var(--radius-small); background: var(--surface); border: 1px solid var(--border); }
+.pp-warn { color: var(--warning); }
+.pp-heading { font-size: 0.9rem; margin: 1.1rem 0 0.5rem; }
+.pp-messages { display: flex; flex-direction: column; gap: 0.3rem; }
+.pp-message { border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--surface); overflow: hidden; }
+.pp-message.system { border-left: 3px solid var(--accent); }
+.pp-message.user { border-left: 3px solid var(--accent-2); }
+.pp-message.assistant { border-left: 3px solid var(--text-faint); }
+.pp-message-head {
+  display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.45rem 0.6rem; border: 0; background: none;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.pp-message-head:hover { background: var(--surface-hover); }
+.pp-role { font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+.pp-first { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-tokens { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pp-content {
+  margin: 0; padding: 0.6rem 0.8rem 0.8rem; max-height: 22rem; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: inherit; font-size: 0.82rem; line-height: 1.5; color: var(--text-muted); border-top: 1px solid var(--border);
+}
+
+/* ------------------------------------------------------------ shortcut list */
+.shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0.4rem 1.6rem; }
+.shortcuts h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0.6rem 0 0.4rem; }
+.shortcuts dl { margin: 0; }
+.shortcut-row { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.75rem; padding: 0.32rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.shortcut-row dt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; }
+.shortcut-row dd { margin: 0; color: var(--text-muted); }
+kbd {
+  display: inline-block; min-width: 1.4rem; padding: 0.05rem 0.35rem; margin: 0 0.1rem; text-align: center;
+  font-family: inherit; font-size: 0.76rem; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px;
+}
+
+/* ------------------------------------------------------------ theme touches */
+[data-theme='neon'] .finder { border-radius: 0; border-color: var(--bubble-teal-line, var(--accent-border)); box-shadow: 0 0 22px rgba(53, 201, 211, 0.18); }
+[data-theme='neon'] .finder-tab, [data-theme='neon'] .pp-role { text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--heading-font); }
+[data-theme='cursed']:not([data-shade='dark']) .finder { box-shadow: 0 10px 30px rgba(40, 20, 10, 0.35); }
+[data-theme='sakura'] .finder, [data-theme='circus'] .finder { border-radius: 14px; }

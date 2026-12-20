@@ -1,0 +1,147 @@
+/* "Meanwhile..." interludes and character diaries. Built on the theme colour
+   variables, so every theme works; theme touches are at the bottom. */
+
+/* ---------------------------------------------------------- interludes (chat) */
+.message.interlude .message-body {
+  position: relative;
+  padding: 0.7rem 0.95rem 0.8rem;
+  border: 1px dashed var(--border-strong);
+  border-left: 3px solid var(--accent-2);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 9%, transparent), transparent 60%),
+    var(--surface);
+}
+.message.interlude .message-text { font-style: normal; opacity: 0.95; }
+.message.interlude > .avatar { opacity: 0.55; filter: grayscale(0.6); }
+.interlude-tag {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent-2);
+}
+.interlude-title {
+  margin-left: 0.35rem; padding-left: 0.5rem; border-left: 1px solid var(--border-strong);
+  text-transform: none; letter-spacing: 0; font-weight: 500; font-style: italic; color: var(--text-muted);
+}
+
+.interlude-intro { margin: 0 0 0.9rem; line-height: 1.5; }
+.interlude-ideas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+.interlude-cast-label { margin-bottom: 0.45rem; }
+.story-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.7rem; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface-raised);
+  color: var(--text-muted); font: inherit; font-size: 0.82rem; cursor: pointer;
+}
+.story-chip:hover { color: var(--text); border-color: var(--accent-border); background: var(--accent-soft); }
+.story-chip.with-face { padding-left: 0.25rem; }
+.story-chip img, .story-chip-mono {
+  width: 1.4rem; height: 1.4rem; border-radius: 50%; object-fit: cover; object-position: top;
+  display: inline-grid; place-items: center; background: var(--surface); font-size: 0.7rem; font-weight: 600;
+}
+
+/* ---------------------------------------------------------- interludes (visual novel) */
+.vn.interlude .vn-bg,
+.vn.interlude .vn-backdrop { filter: grayscale(0.55) sepia(0.25) brightness(0.8); transition: filter 0.6s ease; }
+.vn.interlude .vn-cast { filter: saturate(0.75); }
+.vn.interlude .vn-stage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+.vn-meanwhile {
+  position: absolute; top: 1.1rem; left: 50%; transform: translateX(-50%); z-index: 6;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  padding: 0.45rem 1.4rem 0.5rem; border-radius: 999px;
+  background: rgba(10, 10, 14, 0.62); color: #f3efe6; backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none; text-align: center; max-width: 80%;
+  animation: vn-meanwhile-in 0.5s ease both;
+}
+.vn-meanwhile-word { font-family: var(--heading-font); font-size: 0.95rem; font-style: italic; letter-spacing: 0.12em; text-transform: uppercase; }
+.vn-meanwhile-title { font-size: 0.8rem; opacity: 0.8; }
+.vn-meanwhile.opening { animation: vn-meanwhile-open 1.4s ease both; }
+@keyframes vn-meanwhile-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+@keyframes vn-meanwhile-open {
+  0% { opacity: 0; transform: translate(-50%, 30vh) scale(1.5); }
+  45% { opacity: 1; transform: translate(-50%, 30vh) scale(1.5); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vn-meanwhile, .vn-meanwhile.opening { animation: none; }
+}
+
+/* ---------------------------------------------------------- diaries */
+.modal:has(.diary-layout) { width: min(60rem, 94vw); max-width: none; }
+.quicklook-diary { margin-top: 0.6rem; }
+.diary-private { display: inline-flex; align-items: center; gap: 0.35rem; margin-right: auto; }
+.diary-layout { display: grid; grid-template-columns: 13.5rem 1fr; gap: 1rem; min-height: 24rem; max-height: 62vh; }
+.diary-people { display: flex; flex-direction: column; gap: 0.15rem; overflow-y: auto; padding-right: 0.3rem; border-right: 1px solid var(--border); }
+.diary-person {
+  display: flex; align-items: center; gap: 0.55rem; width: 100%;
+  padding: 0.4rem 0.5rem; border: 0; border-radius: var(--radius-small);
+  background: transparent; color: var(--text); font: inherit; font-size: 0.88rem; text-align: left; cursor: pointer;
+}
+.diary-person:hover:not(:disabled) { background: var(--surface-hover); }
+.diary-person.active { background: var(--accent-soft); color: var(--text); box-shadow: inset 2px 0 0 var(--accent); }
+.diary-person:disabled { opacity: 0.45; cursor: default; }
+.diary-face { width: 1.9rem; height: 1.9rem; font-size: 0.8rem; flex-shrink: 0; }
+.diary-person-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diary-count {
+  min-width: 1.3rem; padding: 0 0.35rem; border-radius: 999px; text-align: center;
+  font-size: 0.72rem; background: var(--surface-raised); color: var(--text-muted); border: 1px solid var(--border);
+}
+.diary-more { margin-top: 0.4rem; border: 0; background: none; color: var(--accent); cursor: pointer; text-align: left; padding: 0.3rem 0.5rem; font: inherit; font-size: 0.8rem; }
+
+.diary-book { display: flex; flex-direction: column; min-height: 0; }
+.diary-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border); }
+.diary-title { font-family: var(--heading-font); font-size: 1.15rem; font-weight: 600; margin: 0 0 0.15rem; }
+.diary-pages { flex: 1; overflow-y: auto; padding: 0.9rem 0.3rem 0.4rem 0; display: flex; flex-direction: column; gap: 1rem; }
+
+/* A page of a notebook: warm paper, faint ruled lines and a margin, in every theme. */
+.diary-page {
+  --paper: #f6efdf; --ink: #2c2620; --rule: rgba(80, 110, 160, 0.16); --margin: rgba(200, 80, 80, 0.35);
+  position: relative; padding: 0.85rem 1.2rem 0.7rem 2.6rem;
+  border-radius: 4px 10px 10px 4px;
+  background:
+    linear-gradient(90deg, transparent 1.85rem, var(--margin) 1.85rem, var(--margin) calc(1.85rem + 1px), transparent calc(1.85rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(1.65rem - 1px), var(--rule) calc(1.65rem - 1px), var(--rule) 1.65rem),
+    var(--paper);
+  background-position: 0 0, 0 1rem, 0 0;
+  background-attachment: local;
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 6px 18px var(--shadow);
+}
+.diary-page.writing { outline: 1px dashed var(--accent-border); outline-offset: 3px; }
+.diary-text { font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', var(--heading-font), cursive; font-size: 0.98rem; line-height: 1.65rem; }
+.diary-text p { margin: 0; white-space: pre-wrap; }
+.diary-text p + p { text-indent: 1.4em; }
+.diary-heading { font-weight: 700; font-size: 1.02rem; line-height: 1.65rem; margin: 0; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.25); text-underline-offset: 3px; }
+.diary-page-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.55rem; padding-top: 0.4rem; border-top: 1px solid rgba(0, 0, 0, 0.1); color: rgba(44, 38, 32, 0.6) !important; }
+.diary-page-foot .icon-button { color: rgba(44, 38, 32, 0.55); }
+.diary-confirm { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink); }
+.diary-page .typing i { background: var(--ink); }
+.diary-empty { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; text-align: center; padding: 2.5rem 1.5rem; }
+.diary-empty p { max-width: 26rem; margin: 0; line-height: 1.5; }
+
+/* ---------------------------------------------------------- theme touches */
+[data-theme='neon'] .message.interlude .message-body {
+  border-radius: 0; border-style: solid; border-color: rgba(255, 196, 0, 0.35); border-left-color: #ffc400;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+[data-theme='neon'] .interlude-tag { color: #ffc400; }
+[data-theme='neon'] .diary-page { --paper: #0f1a20; --ink: #c9f3ff; --rule: rgba(0, 220, 255, 0.12); --margin: rgba(255, 60, 90, 0.45); border: 1px solid rgba(0, 220, 255, 0.35); border-radius: 0; }
+[data-theme='neon'] .diary-text { font-family: inherit; }
+[data-theme='neon'] .diary-page-foot { color: rgba(201, 243, 255, 0.6) !important; border-top-color: rgba(0, 220, 255, 0.2); }
+[data-theme='neon'] .diary-page-foot .icon-button { color: rgba(201, 243, 255, 0.6); }
+
+[data-theme='cursed'] .message.interlude .message-body { border-left-color: #b3261e; }
+[data-theme='cursed'] .interlude-tag { color: #f3e9d2; background: #b3261e; padding: 0.1rem 0.55rem 0.1rem 0.45rem; border-radius: 2px; }
+[data-theme='cursed'] .interlude-title { color: #cdbf9f; border-left: 0; }
+[data-theme='cursed'] .diary-page { --paper: #efe3c8; --margin: rgba(150, 30, 25, 0.45); --rule: rgba(60, 40, 20, 0.14); border-radius: 2px; }
+[data-theme='cursed'] .diary-text { font-family: var(--heading-font), serif; }
+[data-theme='cursed'][data-shade='dark'] .diary-page { --paper: #2a2420; --ink: #eadfc8; --rule: rgba(234, 223, 200, 0.08); }
+[data-theme='cursed'][data-shade='dark'] .diary-page-foot { color: rgba(234, 223, 200, 0.6) !important; border-top-color: rgba(234, 223, 200, 0.12); }
+[data-theme='cursed'][data-shade='dark'] .diary-page-foot .icon-button { color: rgba(234, 223, 200, 0.6); }
+
+[data-theme='sakura'] .diary-page { --paper: #fffafc; --rule: rgba(120, 170, 230, 0.22); --margin: rgba(240, 120, 160, 0.5); }
+[data-theme='circus'] .diary-page { --paper: #fff8ec; --rule: rgba(230, 110, 140, 0.16); --margin: rgba(110, 170, 220, 0.5); }

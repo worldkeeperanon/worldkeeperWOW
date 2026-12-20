@@ -1,0 +1,24 @@
+appId: com.worldkeeper.app
+productName: Worldkeeper
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - out/**/*
+  - package.json
+  # Meaning search (src/main/search): ONNX Runtime ships builds for browsers,
+  # WebGPU and more. The app only needs the Node.js build and one WebAssembly
+  # file, which keeps the installer about 95 MB smaller.
+  - "!node_modules/onnxruntime-web/dist/!(ort.node.min.js|ort-wasm-simd-threaded.mjs|ort-wasm-simd-threaded.wasm)"
+  - "!node_modules/onnxruntime-web/lib/**"
+  - "!node_modules/onnxruntime-web/docs/**"
+# A WebAssembly module can't be loaded from inside app.asar, so these two files
+# are kept next to it, in app.asar.unpacked.
+asarUnpack:
+  - "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.*"
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

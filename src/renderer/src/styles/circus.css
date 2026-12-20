@@ -1,0 +1,558 @@
+/* =====================================================================
+   Pastel Circus — a candy-coloured big top.
+   Cream and strawberry pink with powder blue and gold: tent stripes and a
+   scalloped valance along the top, harlequin diamonds behind the pages,
+   ribbon name tags with a gold star badge, scalloped text boxes, portraits
+   in gold frames, hanging stars and bows. Every decoration is drawn here with
+   CSS or small hand-made SVG shapes; no outside pictures are used.
+   Shared light-theme fixes (darker kind labels and names) are in light-themes.css.
+   ===================================================================== */
+
+/* Fonts bundled with the app, both under the SIL Open Font License:
+   Playfair Display for titles and name tags, Fredoka for the menu and buttons. */
+@font-face {
+  font-family: 'Playfair Display';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/playfair-display-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/playfair-display-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/fredoka-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/fredoka-latin-600-normal.woff2') format('woff2');
+}
+
+:root[data-theme='circus'] {
+  --bg: #fcf0f2;
+  --bg-sidebar: #fff7f2;
+  --surface: #fffaf6;
+  --surface-hover: #fdecef;
+  --surface-raised: #fff3ef;
+  --border: #f0d4da;
+  --border-strong: #e8bac5;
+  --border-hover: #df8ea2;
+  --text: #4b2b3a;
+  --text-muted: #85606f;
+  --text-faint: #b4929e;
+  --accent: #e04a6e;
+  --accent-strong: #c3345a;
+  --accent-2: #6fa6d6;            /* powder blue */
+  --accent-soft: rgba(224, 74, 110, 0.12);
+  --accent-border: rgba(224, 74, 110, 0.5);
+  --on-accent: #ffffff;
+  --danger: #cf3b55;
+  --danger-soft: rgba(207, 59, 85, 0.1);
+  --ok: #2c9566;
+  --warning: #c6871b;
+  --speech: #a8264d;              /* quoted speech: raspberry */
+  --shadow: rgba(150, 70, 100, 0.22);
+  --backdrop: rgba(80, 36, 56, 0.35);
+  --radius: 12px;
+  --radius-small: 9px;
+  --heading-font: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --play-font: 'Fredoka', 'Segoe UI', sans-serif;
+
+  /* Drawn pieces, reused below. */
+  --gold: #f2c14e;
+  --gold-deep: #d49a22;
+  --blue: #6fa6d6;
+  --blue-deep: #4b86bd;
+  --cream: #fffaf4;
+  --stripes: repeating-linear-gradient(90deg, #e65a7c 0 22px, #fff6f0 22px 44px);
+  /* A gold star. */
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.6l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.6l-6.3 3.4L7 13.9 1.8 9l7.1-.9z' fill='%23f6c94f' stroke='%23cf9320' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M12 4.6l1.9 4' stroke='%23fff3c6' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* The same star, white, for filled pink buttons. */
+  --star-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.6l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.6l-6.3 3.4L7 13.9 1.8 9l7.1-.9z' fill='%23fff7e6' stroke='%23f6c94f' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* Harlequin diamonds, very soft. */
+  --harlequin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='84'%3E%3Crect width='56' height='84' fill='%23fdf2f4'/%3E%3Cpath d='M28 0L56 42 28 84 0 42z' fill='%23fae0e7'/%3E%3Cpath d='M28 0L56 42 28 84 0 42z' fill='none' stroke='%23f3cbd6' stroke-width='.8'/%3E%3Cg fill='%23f2cf86'%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='84' r='1.6'/%3E%3Ccircle cx='0' cy='42' r='1.6'/%3E%3Ccircle cx='56' cy='42' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  /* Harlequin in powder blue, for the floor of the stage. */
+  --harlequin-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60'%3E%3Crect width='80' height='60' fill='%23fbe3ea'/%3E%3Cpath d='M40 0L80 30 40 60 0 30z' fill='%23d9e8f6'/%3E%3Cpath d='M40 0L80 30 40 60 0 30z' fill='none' stroke='%23f1c7d3' stroke-width='1'/%3E%3C/svg%3E");
+  /* A ribbon bow. */
+  --bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Cg stroke='%23c43f66' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M30 26l-11 21 7-2.5 4 4.5 3-22z' fill='%23e86b8d'/%3E%3Cpath d='M34 26l11 21-7-2.5-4 4.5-3-22z' fill='%23e86b8d'/%3E%3Cpath d='M32 23C24 8 6 4 4 15s11 20 28 8z' fill='%23f491ab'/%3E%3Cpath d='M32 23C40 8 58 4 60 15s-11 20-28 8z' fill='%23f491ab'/%3E%3C/g%3E%3Cpath d='M10 13c3-4 10-3 15 3M54 13c-3-4-10-3-15 3' fill='none' stroke='%23fbd0dc' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='23' r='5.5' fill='%23f9a9bf' stroke='%23c43f66' stroke-width='1.6'/%3E%3C/svg%3E");
+  /* Stars hanging on strings, for the top corner of the pages. */
+  --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='170'%3E%3Cdefs%3E%3Cpath id='s' d='M0-11l3.3 6.8 7.4 1-5.4 5.2 1.3 7.4L0 5.9l-6.6 3.5 1.3-7.4-5.4-5.2 7.4-1z' fill='%23f6c94f' stroke='%23cf9320' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/defs%3E%3Cg stroke='%23d8a3b2' stroke-width='1.2'%3E%3Cpath d='M40 0v70M100 0v118M160 0v52M212 0v96'/%3E%3C/g%3E%3Cuse href='%23s' transform='translate(40 80) scale(1.1)'/%3E%3Cuse href='%23s' transform='translate(100 130) scale(1.4) rotate(12)'/%3E%3Cuse href='%23s' transform='translate(160 62) scale(.9) rotate(-10)'/%3E%3Cuse href='%23s' transform='translate(212 108) scale(1.2) rotate(6)'/%3E%3C/svg%3E");
+  /* Scallops hanging from a top edge (a tent valance), and the shape of a scalloped box. */
+  --valance: radial-gradient(circle at 50% 0, #e65a7c 0 9px, #c3345a 9px 10.5px, transparent 11px) 0 100% / 22px 11px repeat-x;
+  --scallop-outer: radial-gradient(circle, #000 6.4px, #0000 7px) 0 0 / 14px 14px round, linear-gradient(#000 0 0) content-box;
+}
+
+/* ------------------------------------------------------------- frame */
+/* Behind every page: soft harlequin diamonds, with stars hanging in the top corner. */
+[data-theme='circus'] .content {
+  background:
+    var(--garland) right 18px top 0 / 240px auto no-repeat fixed,
+    radial-gradient(60rem 26rem at 50% 0%, rgba(255, 250, 244, 0.85), transparent 70%) fixed,
+    var(--harlequin) 0 0 / 56px 84px fixed;
+}
+/* The title bar is the top of the tent: stripes with a scalloped edge. */
+[data-theme='circus'] .titlebar {
+  position: relative;
+  z-index: 20;
+  border-bottom: 0;
+  background: var(--stripes);
+  box-shadow: inset 0 -2px 0 #c3345a;
+}
+[data-theme='circus'] .titlebar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 11px;
+  background: radial-gradient(circle at 50% 0, #e65a7c 0 9px, #c3345a 9px 10.5px, transparent 11px) 0 0 / 22px 11px repeat-x;
+  filter: drop-shadow(0 2px 2px rgba(150, 50, 80, 0.2));
+  pointer-events: none;
+}
+[data-theme='circus'] ::-webkit-scrollbar-thumb { background: #eec0cc; border-color: transparent; background-clip: padding-box; }
+[data-theme='circus'] ::selection { background: rgba(224, 74, 110, 0.22); }
+
+/* ------------------------------------------------------------- sidebar */
+/* Cream with faint diamonds, a striped tent pole down the right edge. */
+[data-theme='circus'] .sidebar {
+  padding-top: 1.3rem;
+  background:
+    repeating-linear-gradient(180deg, #e65a7c 0 12px, #fff6f0 12px 24px) right top / 6px 100% no-repeat,
+    linear-gradient(90deg, rgba(255, 248, 242, 0.9), rgba(255, 248, 242, 0.75)),
+    var(--harlequin) 0 0 / 56px 84px;
+  border-right: 2px solid #c3345a;
+}
+[data-theme='circus'] .brand-mark {
+  background: radial-gradient(circle at 35% 30%, #f37b98, #c3345a 75%);
+  color: #fff;
+  border-radius: 50%;
+  font-family: var(--heading-font);
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 3.5px #fff, 0 0 0 4.5px #e8b4c2;
+}
+[data-theme='circus'] .sidebar-brand {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: #a8264d;
+  letter-spacing: 0.01em;
+}
+[data-theme='circus'] .nav-item { border-radius: 999px; color: var(--text-muted); font-family: var(--play-font); font-weight: 500; }
+[data-theme='circus'] .nav-item:hover:not(:disabled) { background: #fde6ec; color: var(--text); }
+/* The active page is a pink ribbon banner with a notched end and a star. */
+[data-theme='circus'] .nav-item.active,
+[data-theme='circus'] .nav-item.active:hover:not(:disabled) {
+  position: relative;
+  margin-left: -0.6rem;
+  padding-left: calc(0.6rem + 0.6rem);
+  padding-right: 1.95rem;
+  white-space: nowrap;
+  border-radius: 0;
+  background:
+    var(--star-white) right 0.85rem center / 0.85rem no-repeat,
+    linear-gradient(180deg, #f27594, #d43d64);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 50%, 100% 100%, 0 100%);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(140, 20, 50, 0.25);
+}
+[data-theme='circus'] .app .sidebar.collapsed .nav-item.active { margin-left: 0; padding: 0; clip-path: none; border-radius: 999px; background: linear-gradient(180deg, #f27594, #d43d64); }
+/* The open universe: a ticket with a bow pinned to its corner. */
+[data-theme='circus'] .sidebar-universe {
+  position: relative;
+  margin: 0.25rem 0 0.45rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius-small);
+  background: var(--cream);
+  box-shadow: 0 0 0 2px #f0bfcb, 0 3px 10px rgba(195, 52, 90, 0.12);
+  outline: 1.5px dashed #ecc58a;
+  outline-offset: -5px;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  color: #7a2643;
+}
+[data-theme='circus'] .sidebar-universe::after {
+  content: '';
+  position: absolute;
+  right: -0.35rem;
+  top: -0.7rem;
+  width: 2.1rem;
+  height: 1.65rem;
+  background: var(--bow) center / contain no-repeat;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+[data-theme='circus'] .sidebar.collapsed .sidebar-universe::after { display: none; }
+[data-theme='circus'] .nav-badge { background: var(--blue); color: #fff; border-color: transparent; font-family: var(--play-font); }
+[data-theme='circus'] .sidebar-section + .sidebar-section { border-top: 2px dotted #eab3c1; }
+
+/* ------------------------------------------------------------- headings */
+[data-theme='circus'] .screen-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: #a8264d;
+}
+[data-theme='circus'] .screen-header h1::before {
+  content: '';
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  background: var(--star) center / contain no-repeat;
+}
+[data-theme='circus'] .eyebrow { color: var(--blue-deep); letter-spacing: 0.14em; font-family: var(--play-font); font-weight: 600; }
+[data-theme='circus'] .panel-title,
+[data-theme='circus'] .modal-title,
+[data-theme='circus'] .empty-state h2,
+[data-theme='circus'] .universe-card-title h3,
+[data-theme='circus'] .chat-header-title h2,
+[data-theme='circus'] .chat-list-header h2,
+[data-theme='circus'] .proposal-title,
+[data-theme='circus'] .record-head h3,
+[data-theme='circus'] .section-title,
+[data-theme='circus'] .preset-name { font-family: var(--heading-font); font-weight: 700; }
+
+/* ------------------------------------------------------------- panels and controls */
+/* Cream cards with a pink edge and a gold stitched line inside, like a ticket. */
+[data-theme='circus'] .panel,
+[data-theme='circus'] .universe-card,
+[data-theme='circus'] .proposal,
+[data-theme='circus'] .record,
+[data-theme='circus'] .subpanel {
+  background: var(--cream);
+  border: 2px solid #f1c6d1;
+  outline: 1.5px dashed #efd09a;
+  outline-offset: -6px;
+  box-shadow: 0 5px 16px rgba(195, 52, 90, 0.08);
+}
+[data-theme='circus'] .modal {
+  background: var(--cream);
+  border: 0;
+  outline: 1.5px dashed #ecc58a;
+  outline-offset: -7px;
+  box-shadow: 0 0 0 3px #e65a7c, 0 0 0 6px #fff6f0, 0 0 0 7.5px #e8b4c2, 0 24px 60px rgba(100, 30, 60, 0.3);
+}
+[data-theme='circus'] .universe-card:hover,
+[data-theme='circus'] .universe-card.is-open { border-color: #e58aa1; box-shadow: 0 0 0 3px rgba(224, 74, 110, 0.12), 0 8px 24px rgba(195, 52, 90, 0.14); }
+[data-theme='circus'] .stat { background: #fff; border-color: #f2d4db; }
+[data-theme='circus'] .button {
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid #ecbcc8;
+  color: var(--text);
+  font-family: var(--play-font);
+  font-weight: 500;
+}
+[data-theme='circus'] .button:hover:not(:disabled) { background: #fdecef; border-color: #df8ea2; }
+[data-theme='circus'] .button.primary {
+  background: linear-gradient(180deg, #f27594, var(--accent-strong));
+  border-color: #b52d52;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 220, 160, 0.55), 0 3px 10px rgba(195, 52, 90, 0.28);
+}
+[data-theme='circus'] .button.primary:hover:not(:disabled) { background: linear-gradient(180deg, #f5849f, #cf3c63); }
+[data-theme='circus'] .button.danger { border-radius: 999px; }
+[data-theme='circus'] .icon-button:hover { background: #fde6ec; }
+[data-theme='circus'] .input { background: #fff; border-color: #eccad3; }
+[data-theme='circus'] .input:focus { border-color: #e38aa1; box-shadow: 0 0 0 3px rgba(224, 74, 110, 0.14); }
+[data-theme='circus'] .search { background: #fff; border-radius: 999px; }
+[data-theme='circus'] .pill { border-radius: 999px; }
+[data-theme='circus'] .tabs { font-family: var(--play-font); }
+[data-theme='circus'] .tab.active { border-bottom-color: var(--accent); color: var(--accent-strong); }
+[data-theme='circus'] .segment.active { background: var(--accent-soft); color: var(--accent-strong); }
+[data-theme='circus'] .quote { background: #fff6f3; border-left-color: #eeb2c1; }
+[data-theme='circus'] .preset-card { background: #fff; }
+[data-theme='circus'] .preset-card.active { background: #fff3f5; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+[data-theme='circus'] .tl-dot { font-family: var(--heading-font); }
+
+/* ------------------------------------------------------------- chat list and header */
+[data-theme='circus'] .chat-list { background: rgba(255, 248, 242, 0.88); border-right: 2px dotted #eab3c1; }
+[data-theme='circus'] .chat-list-item { border-radius: var(--radius-small); }
+[data-theme='circus'] .chat-list-item.active { background: #fde3ea; box-shadow: inset 4px 0 0 var(--accent); }
+[data-theme='circus'] .chat-list-title { font-family: var(--heading-font); font-weight: 600; }
+/* The chat header hangs a small powder-blue valance. */
+[data-theme='circus'] .chat-header {
+  border-bottom: 0;
+  padding-bottom: calc(0.75rem + 6px);
+  background:
+    radial-gradient(circle at 50% 0, #9cc3e6 0 6px, #6fa6d6 6px 7px, transparent 7.5px) 0 100% / 15px 7.5px repeat-x,
+    linear-gradient(rgba(255, 250, 244, 0.92), rgba(255, 250, 244, 0.92)) 0 0 / 100% calc(100% - 7.5px) no-repeat;
+}
+
+/* ------------------------------------------------------------- classic chat */
+[data-theme='circus'] .chat-messages { gap: 1.15rem; max-width: 52rem; }
+[data-theme='circus'] .message { padding: 0.25rem 0.3rem; gap: 0.8rem; }
+[data-theme='circus'] .message:hover { background: transparent; }
+[data-theme='circus'] .message .avatar { width: 2.4rem; height: 2.4rem; border-radius: 6px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold), 0 0 0 5px #e9c9a0; }
+[data-theme='circus'] .message.narrator-voice > .avatar { display: none; }
+/* Ribbon name tags with a gold star badge, over the top edge of each box. */
+[data-theme='circus'] .message-meta { position: relative; z-index: 2; margin-bottom: -0.7rem; padding-left: 0.8rem; }
+[data-theme='circus'] .message-name,
+[data-theme='circus'] .narration-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  min-width: 6.5rem;
+  padding: 0.2rem 1.5rem 0.22rem 0.35rem;
+  background: linear-gradient(180deg, #f27594, #d43d64);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 50%, 100% 100%, 0 100%);
+  color: #fff;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(120, 20, 50, 0.2);
+}
+[data-theme='circus'] .message-name::before,
+[data-theme='circus'] .narration-speaker::before {
+  content: '';
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 50%;
+  background: var(--star) center / 0.95em no-repeat, #fff7ea;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
+[data-theme='circus'] .narration-block.character .narration-speaker {
+  color: #fff;
+  background: linear-gradient(180deg, hsl(var(--hue) 62% 66%), hsl(var(--hue) 50% 50%));
+}
+[data-theme='circus'] .message.user .message-name { color: #fff; background: linear-gradient(180deg, #8dbde6, var(--blue-deep)); }
+
+/* Scalloped cream boxes: a coloured frill of half circles (::before), the cream inside
+   (::after, which also carries a little star), and a gold stitched line. */
+[data-theme='circus'] .message .message-text:not(:has(.narration)),
+[data-theme='circus'] .narration-content {
+  --rim: #eea0b4;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 12rem;
+  padding: 1.15rem 2.6rem 1rem 1.25rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  outline: 1.5px dashed rgba(230, 180, 100, 0.7);
+  outline-offset: -11px;
+  filter: drop-shadow(0 6px 10px rgba(170, 60, 100, 0.13));
+}
+[data-theme='circus'] .message .message-text:not(:has(.narration))::before,
+[data-theme='circus'] .narration-content::before,
+[data-theme='circus'] .message .message-text:not(:has(.narration))::after,
+[data-theme='circus'] .narration-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask: var(--scallop-outer);
+  mask: var(--scallop-outer);
+  padding: 7px;
+  pointer-events: none;
+}
+[data-theme='circus'] .message .message-text:not(:has(.narration))::before,
+[data-theme='circus'] .narration-content::before { background: var(--rim); }
+[data-theme='circus'] .message .message-text:not(:has(.narration))::after,
+[data-theme='circus'] .narration-content::after {
+  inset: 7px;
+  padding: 0;
+  -webkit-mask: none;
+  mask: none;
+  background: var(--star) right 0.55rem top 0.55rem / 1rem no-repeat, var(--cream);
+}
+[data-theme='circus'] .message.narrator-voice .message-text { white-space: normal; }
+[data-theme='circus'] .narration { gap: 1.3rem; }
+[data-theme='circus'] .narration-block.character { border-left: 0; padding-left: 0; }
+[data-theme='circus'] .narration-block.character .narration-content { --rim: hsl(var(--hue) 55% 74%); }
+[data-theme='circus'] .message.user .message-text { --rim: #9cc3e6; }
+/* A character's tag sits inside its box, over the top edge. */
+[data-theme='circus'] .narration-content:has(> .narration-speaker) { margin-top: 0.8rem; padding-top: 0; }
+[data-theme='circus'] .narration-content > .narration-speaker { position: relative; z-index: 1; margin: -0.8rem 0 0.35rem -0.55rem; }
+[data-theme='circus'] .message-text em,
+[data-theme='circus'] .narration-action { color: var(--text-muted); }
+[data-theme='circus'] .message-text .speech { font-weight: 500; }
+
+/* Portraits: in a gold frame on a white mat. */
+[data-theme='circus'] .narration-block.has-portrait { column-gap: 0.95rem; }
+[data-theme='circus'] .narration-portrait-button { border-radius: 6px; margin-top: 0.8rem; }
+[data-theme='circus'] .narration-portrait {
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 6px;
+  border: 0;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--gold), 0 0 0 7px #fff3dc, 0 0 0 8px #e3b77a, 0 6px 14px rgba(170, 60, 100, 0.2);
+}
+
+/* Your lines sit on the right, with a powder-blue edge and tag. */
+[data-theme='circus'] .message.user { flex-direction: row-reverse; }
+[data-theme='circus'] .message.user .message-body { display: flex; flex-direction: column; align-items: flex-end; }
+[data-theme='circus'] .message.user .message-meta { flex-direction: row-reverse; padding: 0 0.8rem 0 0; }
+[data-theme='circus'] .message.user .message-actions { margin-left: 0; margin-right: auto; }
+[data-theme='circus'] .message-body { max-width: 90%; }
+[data-theme='circus'] .message-edit { width: 100%; }
+
+/* The writing box and a ribbon Send button. */
+[data-theme='circus'] .composer { max-width: 52rem; }
+[data-theme='circus'] .composer-input {
+  border-radius: 14px;
+  background: #fffdf9;
+  border: 2px solid #efb7c5;
+  outline: 1.5px dashed #efd09a;
+  outline-offset: -6px;
+  padding: 0.75rem 1rem;
+}
+[data-theme='circus'] .composer .button.primary {
+  padding: 0.62rem 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ------------------------------------------------------------- visual novel mode */
+/* With no scene picture: a big-top sky, a striped tent wall and a harlequin floor. */
+[data-theme='circus'] .vn-backdrop {
+  background:
+    var(--garland) right 4% top 1.6rem / 260px auto no-repeat,
+    var(--harlequin-blue) 0 100% / 64px 48px repeat-x,
+    var(--harlequin-blue) 32px calc(100% - 48px) / 64px 48px repeat-x,
+    var(--harlequin-blue) 0 calc(100% - 96px) / 64px 48px repeat-x,
+    linear-gradient(180deg, transparent calc(100% - 147px), #e8a9ba calc(100% - 147px) calc(100% - 144px), transparent calc(100% - 144px)),
+    repeating-linear-gradient(90deg, rgba(230, 90, 124, 0.2) 0 48px, rgba(255, 246, 240, 0.25) 48px 96px),
+    linear-gradient(180deg, #dbe9f6, #f8e6ee 60%, #fbe3ea);
+}
+[data-theme='circus'] .vn-backdrop::after { height: 2px; background: linear-gradient(90deg, transparent, #e7a3b5, transparent); }
+/* A striped, scalloped valance across the top of the stage, over any scene picture.
+   (On .vn, not .vn-stage: the stage's ::after already darkens scene pictures.) */
+[data-theme='circus'] .vn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 30px;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 50% 0, #e65a7c 0 10px, #c3345a 10px 11.5px, transparent 12px) 0 100% / 24px 12px repeat-x,
+    repeating-linear-gradient(90deg, #e65a7c 0 24px, #fff6f0 24px 48px) 0 0 / 100% 18px no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(120, 30, 60, 0.25));
+  pointer-events: none;
+}
+/* The text box: scalloped cream with a pink edge, gold stitching and a bow. */
+[data-theme='circus'] .vn-box {
+  --rim: #ee9bb1;
+  isolation: isolate;
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+  box-shadow: none;
+  outline: 1.5px dashed rgba(230, 180, 100, 0.75);
+  outline-offset: -0.75em;
+  filter: drop-shadow(0 8px 18px rgba(120, 40, 70, 0.25));
+}
+[data-theme='circus'] .vn-box::before,
+[data-theme='circus'] .vn-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 7px;
+  -webkit-mask: var(--scallop-outer);
+  mask: var(--scallop-outer);
+  background: var(--rim);
+  pointer-events: none;
+}
+[data-theme='circus'] .vn-box::after {
+  inset: 7px;
+  padding: 0;
+  -webkit-mask: none;
+  mask: none;
+  background: rgba(255, 250, 244, 0.97);
+}
+[data-theme='circus'] .vn-box.narrator { --rim: #e9a9bb; }
+[data-theme='circus'] .vn-box.you { --rim: #9cc3e6; }
+[data-theme='circus'] .vn-box-top::after {
+  content: '';
+  position: absolute;
+  right: -1.1em;
+  bottom: -0.8em;
+  width: 3em;
+  height: 2.35em;
+  background: var(--bow) center / contain no-repeat;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+[data-theme='circus'] .vn-nameplate,
+[data-theme='circus'] .vn-nameplate.narrator,
+[data-theme='circus'] .vn-box.you .vn-nameplate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: -0.6em;
+  padding: 0.24em 1.6em 0.26em 0.35em;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.65em) 50%, 100% 100%, 0 100%);
+  color: #fff;
+  font-family: var(--heading-font);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, hsl(var(--hue) 62% 66%), hsl(var(--hue) 50% 50%));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(120, 20, 50, 0.2);
+}
+[data-theme='circus'] .vn-nameplate::before {
+  content: '';
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 50%;
+  background: var(--star) center / 1em no-repeat, #fff7ea;
+}
+[data-theme='circus'] .vn-nameplate.narrator { background: linear-gradient(180deg, #f27594, #d43d64); }
+[data-theme='circus'] .vn-box.you .vn-nameplate { background: linear-gradient(180deg, #8dbde6, var(--blue-deep)); }
+[data-theme='circus'] .vn-text { padding-left: 0.2em; }
+[data-theme='circus'] .vn-text .speech { color: var(--speech); }
+[data-theme='circus'] .vn-sprite.speaking img { filter: drop-shadow(0 0 14px rgba(255, 240, 200, 0.9)) drop-shadow(0 10px 22px rgba(120, 40, 70, 0.28)); }
+/* "Click to go on": a gold star. */
+[data-theme='circus'] .vn-next {
+  right: 0.6em;
+  bottom: 0.5em;
+  width: 1.1em;
+  height: 1.1em;
+  border: 0;
+  background: var(--star) center / contain no-repeat;
+}
+[data-theme='circus'] .vn-show-box { background: var(--cream); border-radius: 999px; border-color: #ecbcc8; font-family: var(--play-font); }
+[data-theme='circus'] .vn-backlog { background: rgba(80, 36, 56, 0.28); }
+[data-theme='circus'] .vn-backlog-panel {
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 250, 244, 0.98);
+  outline: 1.5px dashed #ecc58a;
+  outline-offset: -7px;
+  box-shadow: 0 0 0 3px #e65a7c, 0 0 0 6px #fff6f0, 0 0 0 7.5px #e8b4c2, 0 20px 60px rgba(100, 30, 60, 0.3);
+}
+[data-theme='circus'] .vn-log-name { font-family: var(--heading-font); }
+[data-theme='circus'] .vn-log-entry.current { background: #fde3ea; box-shadow: inset 3px 0 0 var(--accent); }
+
+/* ------------------------------------------------------------- theme picker preview */
+.swatch-circus {
+  background:
+    repeating-linear-gradient(90deg, #e65a7c 0 8px, #fff6f0 8px 16px) 0 0 / 100% 7px no-repeat,
+    linear-gradient(45deg, #fae0e7 25%, transparent 25% 75%, #fae0e7 75%) 0 0 / 14px 20px,
+    linear-gradient(45deg, #fae0e7 25%, transparent 25% 75%, #fae0e7 75%) 7px 10px / 14px 20px,
+    #fdf2f4;
+}
+.swatch-circus i { background: #fff7f2; box-shadow: inset -3px 0 0 #e65a7c; margin-top: 7px; }
+.swatch-circus b { background: #fffaf4; height: 0.55rem; box-shadow: 0 0 0 1.5px #ee9bb1; }
+.swatch-circus b:nth-of-type(1) { background: linear-gradient(180deg, #f27594, #d43d64); box-shadow: none; height: 0.38rem; top: 0.75rem; width: 22%; border-radius: 1px; }
+.swatch-circus b:nth-of-type(2) { opacity: 1; top: 1.3rem; height: 0.75rem; width: 50%; }
+.swatch-circus b:nth-of-type(3) { left: auto; right: 10%; top: 2.35rem; width: 28%; background: #fffaf4; box-shadow: 0 0 0 1.5px #9cc3e6; }
+.swatch-circus::after { content: ''; position: absolute; right: 5px; top: 10px; width: 9px; height: 9px; background: #f6c94f; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }

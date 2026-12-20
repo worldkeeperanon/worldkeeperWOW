@@ -1,0 +1,59 @@
+/* Context refresh: the meter in the chat header, the progress banner, the
+   "Context refreshed here" line and the Story so far dialog.
+   Colours come from the theme variables in global.css, so every theme works. */
+
+.message-slot { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.context-chip { gap: 0.4rem; }
+.context-meter {
+  position: relative; display: inline-block; width: 46px; height: 6px;
+  border-radius: 3px; background: var(--border-strong); overflow: hidden;
+}
+.context-meter.big { display: block; width: 100%; height: 8px; border-radius: 4px; overflow: visible; }
+.context-meter-fill {
+  position: absolute; inset: 0 auto 0 0; border-radius: inherit;
+  background: var(--accent); transition: width 0.3s ease;
+}
+.context-meter-fill.high { background: var(--warning); }
+.context-meter-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-muted); border-radius: 1px; }
+.context-meter-row { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem; }
+
+.context-banner {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 1.25rem; border-bottom: 1px solid var(--border);
+  background: var(--accent-soft); color: var(--text);
+}
+.context-banner .typing { padding: 0; }
+.context-banner-text { flex: 1; }
+
+.context-divider {
+  display: flex; align-items: center; gap: 0.75rem; margin: 0.6rem 0;
+  border: 0; background: none; padding: 0; cursor: pointer;
+  color: var(--text-faint); font: inherit; font-size: 0.78rem;
+}
+.context-divider::before,
+.context-divider::after { content: ''; flex: 1; border-top: 1px dashed var(--border-strong); }
+.context-divider:hover { color: var(--accent); }
+.context-divider:hover::before,
+.context-divider:hover::after { border-color: var(--accent-border); }
+
+.story-meta { margin-bottom: 0.6rem; line-height: 1.6; }
+.story-text {
+  margin: 0; max-height: 46vh; overflow: auto; padding: 0.8rem 0.9rem;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-small);
+  font: inherit; font-size: 0.9rem; line-height: 1.55; white-space: pre-wrap; color: var(--text);
+}
+.story-editor { min-height: 46vh; font-size: 0.9rem; line-height: 1.55; }
+.story-actions { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.6rem; }
+.story-versions { margin-top: 1rem; }
+.story-versions summary { cursor: pointer; color: var(--text-muted); }
+.story-versions ul { list-style: none; margin: 0.5rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.link-button {
+  border: 0; background: none; padding: 0.2rem 0; cursor: pointer; text-align: left;
+  color: var(--text-muted); font: inherit; font-size: 0.85rem;
+}
+.link-button:hover { color: var(--accent); }
+.link-button.active { color: var(--accent); font-weight: 600; }
+
+.field-row.context-fields { grid-template-columns: repeat(3, 1fr); margin-top: 0.9rem; }
+.context-fields + .hint { margin-bottom: 0.9rem; }

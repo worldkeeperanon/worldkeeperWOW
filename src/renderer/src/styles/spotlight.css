@@ -1,0 +1,39 @@
+/* Character spotlight: the chat's Spotlight window and header badge. Colours come from the theme variables. */
+.spotlight-dialog { display: flex; flex-direction: column; gap: 0.7rem; }
+.spotlight-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
+.spotlight-after { display: inline-flex; align-items: center; gap: 0.45rem; }
+.spotlight-after .input { width: 4.5rem; padding: 0.25rem 0.4rem; }
+.spotlight-note {
+  padding: 0.55rem 0.8rem; border-radius: var(--radius-small);
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+}
+.spotlight-note.empty { background: transparent; border-style: dashed; border-color: var(--border); }
+.spotlight-note .field-label { display: inline-flex; align-items: center; gap: 0.35rem; }
+.spotlight-note p { margin: 0.25rem 0 0; }
+.spotlight-row {
+  display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.75rem;
+  background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.spotlight-row.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border) inset; }
+.spotlight-row.skipped { opacity: 0.6; }
+.spotlight-name { display: flex; flex-direction: column; gap: 0.2rem; flex: 1; min-width: 0; }
+.spotlight-away { position: relative; display: block; height: 5px; border-radius: 5px; background: var(--border); overflow: hidden; max-width: 16rem; }
+.spotlight-away-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--text-muted); }
+.spotlight-away-fill.due { background: var(--accent); }
+.spotlight-actions { display: flex; align-items: center; gap: 0.3rem; flex: none; }
+.spotlight-actions .active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.oc-pill, .spotlight-pill { font-size: 0.7rem; padding: 0.05rem 0.4rem; vertical-align: middle; }
+.spotlight-pill { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+/* The number beside the header button: how many characters the next note names. */
+.spotlight-count {
+  display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 0.25rem; margin-left: 0.1rem;
+  border-radius: 1rem; font-size: 0.7rem; font-weight: 700; background: var(--accent-strong); color: var(--on-accent);
+}
+
+/* Outfit choice beside a character in "Who's here" (visual novel mode). */
+.vn-stage-outfit {
+  font: inherit; font-size: 0.85em; max-width: 11em; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); padding: 0.15em 0.25em;
+}
+[data-theme='cursed']:not([data-shade='dark']) .vn-box:not(.you) .vn-stage-outfit { background: #f8eedb; color: #2a1a10; }
+.vn-stage-menu:has(.vn-stage-outfit) { min-width: 21em; }

@@ -1,0 +1,406 @@
+/* =====================================================================
+   Sakura Academy — a soft pastel school-story look.
+   Blush pink and sky blue on warm white, rounded letters, white text boxes
+   with a dotted inner line like a classic visual novel, pastel name tabs,
+   your own lines on ruled notebook paper, and cherry blossom petals drifting
+   (standing still) behind the pages. Every decoration is drawn here with CSS
+   or small hand-made SVG shapes; no outside pictures are used.
+   Shared light-theme fixes (darker kind labels and names) are in light-themes.css.
+   ===================================================================== */
+
+/* Rounded M+ (M PLUS Rounded 1c), bundled with the app under the SIL Open Font License. */
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/m-plus-rounded-1c-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/m-plus-rounded-1c-latin-700-normal.woff2') format('woff2');
+}
+
+:root[data-theme='sakura'] {
+  --bg: #fdf4f6;
+  --bg-sidebar: #fffafb;
+  --surface: #ffffff;
+  --surface-hover: #fdeef3;
+  --surface-raised: #fff5f8;
+  --border: #f2dce3;
+  --border-strong: #e9c6d1;
+  --border-hover: #e4a0b6;
+  --text: #4a3846;
+  --text-muted: #86697d;
+  --text-faint: #b49daa;
+  --accent: #e0719a;
+  --accent-strong: #cd5a81;
+  --accent-2: #74a9d8;            /* sky blue: the narrator, small highlights */
+  --accent-soft: rgba(224, 113, 154, 0.13);
+  --accent-border: rgba(224, 113, 154, 0.5);
+  --on-accent: #ffffff;
+  --danger: #d6455c;
+  --danger-soft: rgba(214, 69, 92, 0.1);
+  --ok: #2f9e6a;
+  --warning: #c98a1e;
+  --speech: #b23f69;              /* quoted speech: deep rose */
+  --shadow: rgba(176, 104, 136, 0.2);
+  --backdrop: rgba(92, 54, 76, 0.32);
+  --radius: 14px;
+  --radius-small: 10px;
+  --heading-font: 'M PLUS Rounded 1c', 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+
+  /* Drawn pieces, reused below. */
+  --sky: #74a9d8;
+  --sky-deep: #4f8cc2;
+  --blush: #f7c6d5;
+  /* A five-petal blossom (white) for tags and the "go on" marker. */
+  --blossom-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23fff'%3E%3Cpath id='p' d='M0 0C-4-3-4.5-8-1.6-10.5L0-9 1.6-10.5C4.5-8 4-3 0 0Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.8' fill='%23f6b3c8'/%3E%3C/svg%3E");
+  /* The same blossom in pink, with a darker centre. */
+  --blossom-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23f7b6ca' stroke='%23e58aa9' stroke-width='.6'%3E%3Cpath id='p' d='M0 0C-4-3-4.5-8-1.6-10.5L0-9 1.6-10.5C4.5-8 4-3 0 0Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.2' fill='%23fff3c4'/%3E%3Ccircle r='1' fill='%23e0719a'/%3E%3C/svg%3E");
+  /* Loose petals scattered on a tile, very faint. */
+  --petals: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cdefs%3E%3Cpath id='p' d='M0-9L-2-6.5C-7-8-9 1 0 9 9 1 7-8 2-6.5Z'/%3E%3C/defs%3E%3Cg fill='%23f4b2c6' fill-opacity='.45'%3E%3Cuse href='%23p' transform='translate(40 52) rotate(25)'/%3E%3Cuse href='%23p' transform='translate(196 30) rotate(-40) scale(.8)'/%3E%3Cuse href='%23p' transform='translate(262 148) rotate(70) scale(1.1)'/%3E%3Cuse href='%23p' transform='translate(120 170) rotate(140) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(56 262) rotate(-12) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(218 270) rotate(200) scale(.75)'/%3E%3C/g%3E%3C/svg%3E");
+  /* A blossoming branch for the top corner of the pages. */
+  --branch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='190' viewBox='0 0 300 190'%3E%3Cdefs%3E%3Cg id='b'%3E%3Cg fill='%23f9c3d4' stroke='%23eb9ab4' stroke-width='.7'%3E%3Cpath id='p' d='M0 0C-4-3-4.5-8-1.6-10.5L0-9 1.6-10.5C4.5-8 4-3 0 0Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.2' fill='%23fff1c2'/%3E%3Ccircle r='1' fill='%23de6f96'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%23b98b93' stroke-linecap='round'%3E%3Cpath d='M300 18C250 30 205 40 160 70S90 120 40 128' stroke-width='5'/%3E%3Cpath d='M205 42C200 70 190 92 170 112' stroke-width='3'/%3E%3Cpath d='M120 92C112 112 100 128 84 140' stroke-width='2.4'/%3E%3Cpath d='M250 28C260 50 262 70 256 92' stroke-width='2.4'/%3E%3C/g%3E%3Cuse href='%23b' transform='translate(44 126) scale(1.3)'/%3E%3Cuse href='%23b' transform='translate(88 104) scale(1.6) rotate(20)'/%3E%3Cuse href='%23b' transform='translate(84 142) scale(1.1) rotate(-15)'/%3E%3Cuse href='%23b' transform='translate(140 78) scale(1.4) rotate(40)'/%3E%3Cuse href='%23b' transform='translate(172 114) scale(1.5) rotate(5)'/%3E%3Cuse href='%23b' transform='translate(196 60) scale(1.2) rotate(-30)'/%3E%3Cuse href='%23b' transform='translate(232 34) scale(1.5) rotate(15)'/%3E%3Cuse href='%23b' transform='translate(256 92) scale(1.2) rotate(50)'/%3E%3Cuse href='%23b' transform='translate(266 58) scale(.9)'/%3E%3Cg fill='%23f4b2c6'%3E%3Cpath d='M118 150l-2-3c-4 0-6 6 1 10 5-4 4-9 1-7z'/%3E%3Cpath d='M210 150l-2-3c-4 0-6 6 1 10 5-4 4-9 1-7z' transform='rotate(40 210 150)'/%3E%3Cpath d='M60 170l-2-3c-4 0-6 6 1 10 5-4 4-9 1-7z' transform='rotate(-30 60 170)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------- frame */
+/* The page: a sky-blue morning fading into blush, with petals and a branch in the corner. */
+[data-theme='sakura'] .content {
+  background:
+    var(--branch) right -12px top -18px / 300px auto no-repeat fixed,
+    var(--petals) 0 0 / 320px 320px fixed,
+    linear-gradient(180deg, #edf4fb 0, #f7f2f8 16rem, var(--bg) 30rem) fixed;
+}
+[data-theme='sakura'] .titlebar {
+  background: #fffafb;
+  border-bottom: 0;
+  box-shadow: inset 0 -2px 0 #f6d4df;
+}
+[data-theme='sakura'] ::-webkit-scrollbar-thumb { background: #efcad6; border-color: transparent; background-clip: padding-box; }
+[data-theme='sakura'] ::selection { background: rgba(224, 113, 154, 0.25); }
+
+/* ------------------------------------------------------------- sidebar */
+[data-theme='sakura'] .sidebar {
+  background:
+    radial-gradient(14rem 10rem at 0% 100%, rgba(247, 198, 213, 0.45), transparent 70%),
+    linear-gradient(180deg, #fffafb, #fff5f8);
+  border-right: 0;
+  box-shadow: inset -2px 0 0 #f6d4df, inset -5px 0 0 #fffafb, inset -6px 0 0 #f9e3ea;
+}
+[data-theme='sakura'] .brand-mark {
+  background: linear-gradient(160deg, #f59bba, var(--accent-strong));
+  color: #fff;
+  border-radius: 50%;
+  font-family: var(--heading-font);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #f4b6ca, 0 4px 10px var(--shadow);
+}
+[data-theme='sakura'] .sidebar-brand {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+}
+[data-theme='sakura'] .nav-item { border-radius: 999px; color: var(--text-muted); font-weight: 500; }
+[data-theme='sakura'] .nav-item:hover:not(:disabled) { background: #fdeaf0; color: var(--text); }
+[data-theme='sakura'] .nav-item.active,
+[data-theme='sakura'] .nav-item.active:hover:not(:disabled) {
+  background: linear-gradient(90deg, #f59bba, var(--accent));
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(224, 113, 154, 0.3);
+}
+/* The open universe: like a student ID card, a sky-blue stripe along the top. */
+[data-theme='sakura'] .sidebar-universe {
+  margin: 0.2rem 0 0.4rem;
+  padding: 0.65rem 0.65rem 0.55rem;
+  border-radius: var(--radius-small);
+  background: linear-gradient(180deg, var(--sky) 0 5px, #ffffff 5px);
+  box-shadow: 0 0 0 1px #d8e7f4, 0 3px 10px rgba(116, 169, 216, 0.18);
+  font-family: var(--heading-font);
+  font-weight: 700;
+  color: var(--text);
+}
+[data-theme='sakura'] .nav-badge { background: var(--accent); color: #fff; border-color: transparent; }
+[data-theme='sakura'] .sidebar-section + .sidebar-section { border-top: 2px dotted #f2cfda; }
+
+/* ------------------------------------------------------------- headings */
+[data-theme='sakura'] .screen-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: #5a3f55;
+}
+[data-theme='sakura'] .screen-header h1::before {
+  content: '';
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: var(--blossom-pink) center / contain no-repeat;
+}
+[data-theme='sakura'] .eyebrow { color: var(--sky-deep); letter-spacing: 0.12em; font-weight: 700; }
+[data-theme='sakura'] .panel-title,
+[data-theme='sakura'] .modal-title,
+[data-theme='sakura'] .empty-state h2,
+[data-theme='sakura'] .universe-card-title h3,
+[data-theme='sakura'] .chat-header-title h2,
+[data-theme='sakura'] .chat-list-header h2,
+[data-theme='sakura'] .proposal-title,
+[data-theme='sakura'] .record-head h3,
+[data-theme='sakura'] .section-title { font-family: var(--heading-font); font-weight: 700; }
+
+/* ------------------------------------------------------------- panels and controls */
+[data-theme='sakura'] .panel,
+[data-theme='sakura'] .universe-card,
+[data-theme='sakura'] .proposal,
+[data-theme='sakura'] .record,
+[data-theme='sakura'] .subpanel {
+  background: #fff;
+  border-color: var(--border);
+  box-shadow: 0 4px 16px rgba(214, 120, 158, 0.08);
+}
+[data-theme='sakura'] .modal {
+  background: #fff;
+  border: 0;
+  box-shadow: 0 0 0 2px #f4c3d2, 0 0 0 6px #fff, 0 0 0 7px #f6d9e2, 0 24px 60px rgba(120, 60, 90, 0.25);
+}
+[data-theme='sakura'] .universe-card:hover,
+[data-theme='sakura'] .universe-card.is-open { border-color: #eeaac0; box-shadow: 0 0 0 3px rgba(224, 113, 154, 0.12), 0 8px 24px rgba(214, 120, 158, 0.14); }
+[data-theme='sakura'] .stat { background: #fff8fa; border-color: var(--border); }
+[data-theme='sakura'] .button { border-radius: 999px; background: #fff; border-color: #ebc9d4; color: var(--text); }
+[data-theme='sakura'] .button:hover:not(:disabled) { background: #fdeef3; border-color: #e4a0b6; }
+[data-theme='sakura'] .button.primary {
+  background: linear-gradient(180deg, #f59bba, var(--accent-strong));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(224, 113, 154, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+[data-theme='sakura'] .button.primary:hover:not(:disabled) { background: linear-gradient(180deg, #f8a9c4, #d6648b); }
+[data-theme='sakura'] .button.danger { border-radius: 999px; }
+[data-theme='sakura'] .icon-button:hover { background: #fdeaf0; }
+[data-theme='sakura'] .input { background: #fffbfc; border-color: #ecd0da; }
+[data-theme='sakura'] .input:focus { border-color: #e7a2b9; box-shadow: 0 0 0 3px rgba(224, 113, 154, 0.15); }
+[data-theme='sakura'] .search { background: #fffbfc; border-radius: 999px; }
+[data-theme='sakura'] .pill { border-radius: 999px; }
+[data-theme='sakura'] .tab.active { border-bottom-color: var(--accent); color: var(--accent-strong); }
+[data-theme='sakura'] .segment.active { background: var(--accent-soft); color: var(--accent-strong); }
+[data-theme='sakura'] .quote { background: #fff7fa; border-left-color: #f2b8ca; }
+[data-theme='sakura'] .preset-card { background: #fff; }
+[data-theme='sakura'] .preset-card.active { background: #fff3f7; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+[data-theme='sakura'] .tl-dot { font-family: var(--heading-font); }
+
+/* ------------------------------------------------------------- chat list and header */
+[data-theme='sakura'] .chat-list { background: rgba(255, 250, 251, 0.85); border-right: 2px dotted #f2cfda; }
+[data-theme='sakura'] .chat-list-item { border-radius: var(--radius-small); }
+[data-theme='sakura'] .chat-list-item.active { background: #fde6ee; box-shadow: inset 4px 0 0 var(--accent); }
+[data-theme='sakura'] .chat-header { background: rgba(255, 255, 255, 0.75); border-bottom: 2px dotted #f2cfda; }
+
+/* ------------------------------------------------------------- classic chat */
+[data-theme='sakura'] .chat-messages { gap: 1.1rem; max-width: 52rem; }
+[data-theme='sakura'] .message { padding: 0.25rem 0.3rem; gap: 0.75rem; }
+[data-theme='sakura'] .message:hover { background: transparent; }
+[data-theme='sakura'] .message .avatar { width: 2.4rem; height: 2.4rem; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f4bfd0; }
+[data-theme='sakura'] .message.narrator-voice > .avatar { display: none; }
+/* Name tabs sit over the top edge of each text box, like a visual novel nameplate. */
+[data-theme='sakura'] .message-meta { position: relative; z-index: 2; margin-bottom: -0.65rem; padding-left: 0.9rem; }
+[data-theme='sakura'] .message-name,
+[data-theme='sakura'] .narration-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  padding: 0.18rem 0.85rem 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f59bba, var(--accent));
+  color: #fff;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(214, 120, 158, 0.25);
+}
+[data-theme='sakura'] .message-name::before,
+[data-theme='sakura'] .narration-speaker::before {
+  content: '';
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  background: var(--blossom-white) center / contain no-repeat;
+}
+[data-theme='sakura'] .message.narrator-voice .message-name,
+[data-theme='sakura'] .narration-block.narrator .narration-speaker { background: linear-gradient(180deg, #92bde4, var(--sky-deep)); }
+[data-theme='sakura'] .narration-block.character .narration-speaker {
+  color: #fff;
+  background: linear-gradient(180deg, hsl(var(--hue) 62% 70%), hsl(var(--hue) 48% 54%));
+}
+[data-theme='sakura'] .message.user .message-name { color: #fff; }
+
+/* The text boxes: white, rounded, with a dotted line just inside the edge. */
+[data-theme='sakura'] .message .message-text:not(:has(.narration)),
+[data-theme='sakura'] .narration-content {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1.05rem 1.15rem 0.85rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #f6d0dc, 0 6px 18px rgba(214, 120, 158, 0.12);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+[data-theme='sakura'] .message .message-text:not(:has(.narration))::after,
+[data-theme='sakura'] .narration-content::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed #f7d9e3;
+  border-radius: 12px;
+  pointer-events: none;
+}
+[data-theme='sakura'] .message.narrator-voice .message-text { white-space: normal; }
+[data-theme='sakura'] .narration { gap: 1.25rem; }
+[data-theme='sakura'] .narration-block.narrator .narration-content { box-shadow: 0 0 0 2px #cfe2f3, 0 6px 18px rgba(116, 169, 216, 0.13); }
+[data-theme='sakura'] .narration-block.narrator .narration-content::after { border-color: #dfeaf6; }
+[data-theme='sakura'] .narration-block.character { border-left: 0; padding-left: 0; }
+[data-theme='sakura'] .narration-block.character .narration-content { box-shadow: 0 0 0 2px hsl(var(--hue) 60% 86%), 0 6px 18px rgba(214, 120, 158, 0.1); }
+[data-theme='sakura'] .narration-block.character .narration-content::after { border-color: hsl(var(--hue) 60% 92%); }
+/* A character's tab sits inside its box, half over the top edge. */
+[data-theme='sakura'] .narration-content:has(> .narration-speaker) { margin-top: 0.75rem; padding-top: 0; }
+[data-theme='sakura'] .narration-content > .narration-speaker { position: relative; z-index: 1; margin: -0.72rem 0 0.35rem -0.4rem; }
+[data-theme='sakura'] .narration-block:first-child .narration-content:not(:has(> .narration-speaker)) { padding-top: 1.1rem; }
+[data-theme='sakura'] .message-text em,
+[data-theme='sakura'] .narration-action { color: var(--text-muted); }
+[data-theme='sakura'] .message-text .speech { font-weight: 500; }
+
+/* Portraits: rounded squares in a white mat with a pastel line, like a class photo. */
+[data-theme='sakura'] .narration-block.has-portrait { column-gap: 0.85rem; }
+[data-theme='sakura'] .narration-portrait-button { border-radius: 14px; margin-top: 0.75rem; }
+[data-theme='sakura'] .narration-portrait {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 14px;
+  border: 0;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px hsl(var(--hue) 60% 82%), 0 6px 14px rgba(214, 120, 158, 0.18);
+}
+
+/* Your lines: on the right, on ruled notebook paper with a pink margin line. */
+[data-theme='sakura'] .message.user { flex-direction: row-reverse; }
+[data-theme='sakura'] .message.user .message-body { display: flex; flex-direction: column; align-items: flex-end; }
+[data-theme='sakura'] .message.user .message-meta { flex-direction: row-reverse; padding: 0 0.9rem 0 0; }
+[data-theme='sakura'] .message.user .message-actions { margin-left: 0; margin-right: auto; }
+[data-theme='sakura'] .message-body { max-width: 90%; }
+[data-theme='sakura'] .message-edit { width: 100%; }
+[data-theme='sakura'] .message.user .message-text {
+  padding: 1.05rem 1.1rem 0.85rem 2.4rem;
+  background:
+    linear-gradient(90deg, transparent 1.55rem, #f3a9bd 1.55rem calc(1.55rem + 1.5px), transparent calc(1.55rem + 1.5px)) padding-box,
+    repeating-linear-gradient(180deg, transparent 0 calc(1.7em - 1px), #d9e8f6 calc(1.7em - 1px) 1.7em) content-box,
+    #fffdf7;
+  box-shadow: 0 0 0 2px #d6e6f4, 0 6px 18px rgba(116, 169, 216, 0.14);
+}
+[data-theme='sakura'] .message.user .message-text::after { border-color: transparent; }
+
+/* The writing box. */
+[data-theme='sakura'] .composer { max-width: 52rem; }
+[data-theme='sakura'] .composer-input {
+  border-radius: 16px;
+  background: #fff;
+  border: 2px solid #f4cbd8;
+  padding: 0.7rem 0.95rem;
+  box-shadow: 0 4px 14px rgba(214, 120, 158, 0.1);
+}
+[data-theme='sakura'] .composer .button.primary { padding: 0.62rem 1.4rem; }
+
+/* ------------------------------------------------------------- visual novel mode */
+[data-theme='sakura'] .vn-backdrop {
+  background:
+    var(--branch) right -20px top -26px / 360px auto no-repeat,
+    var(--petals) 0 0 / 320px 320px,
+    radial-gradient(60% 40% at 50% 100%, rgba(247, 198, 213, 0.55), transparent 70%),
+    linear-gradient(180deg, #e6f0fa, #f7eef4 55%, #fbe8ee);
+}
+[data-theme='sakura'] .vn-backdrop::after { height: 2px; background: linear-gradient(90deg, transparent, #f2b4c8, transparent); }
+[data-theme='sakura'] .vn-box {
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 2.5px #f3b2c6, 0 0 0 6px rgba(255, 255, 255, 0.85), 0 12px 34px rgba(160, 90, 125, 0.22);
+}
+[data-theme='sakura'] .vn-box::before {
+  content: '';
+  position: absolute;
+  inset: 0.32em;
+  border: 1.5px dashed #f6d0dc;
+  border-radius: 15px;
+  pointer-events: none;
+}
+/* A blossom pinned to the top-right corner of the box. */
+[data-theme='sakura'] .vn-box::after {
+  content: '';
+  position: absolute;
+  top: -1em;
+  right: -0.8em;
+  width: 2.3em;
+  height: 2.3em;
+  background: var(--blossom-pink) center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(200, 100, 140, 0.3));
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+[data-theme='sakura'] .vn-box.narrator { box-shadow: 0 0 0 2.5px #b9d4ee, 0 0 0 6px rgba(255, 255, 255, 0.85), 0 12px 34px rgba(90, 130, 170, 0.2); }
+[data-theme='sakura'] .vn-box.narrator::before { border-color: #d9e7f5; }
+[data-theme='sakura'] .vn-nameplate,
+[data-theme='sakura'] .vn-nameplate.narrator,
+[data-theme='sakura'] .vn-box.you .vn-nameplate {
+  position: relative;
+  z-index: 1;
+  padding: 0.28em 1.15em 0.3em;
+  border-radius: 0.8em 0.8em 0.8em 0.8em;
+  color: #fff;
+  font-family: var(--heading-font);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: linear-gradient(180deg, hsl(var(--hue) 62% 72%), hsl(var(--hue) 48% 55%));
+  box-shadow: 0 0 0 2.5px #fff, 0 4px 12px rgba(160, 90, 125, 0.25);
+}
+[data-theme='sakura'] .vn-nameplate.narrator { background: linear-gradient(180deg, #9cc4e8, var(--sky-deep)); }
+[data-theme='sakura'] .vn-box.you .vn-nameplate { background: linear-gradient(180deg, #f59bba, var(--accent-strong)); }
+[data-theme='sakura'] .vn-text { font-weight: 500; }
+[data-theme='sakura'] .vn-text .speech { color: var(--speech); }
+[data-theme='sakura'] .vn-sprite.speaking img { filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.9)) drop-shadow(0 10px 22px rgba(160, 90, 125, 0.25)); }
+/* "Click to go on": a small blossom that bobs, instead of the triangle. */
+[data-theme='sakura'] .vn-next {
+  width: 1.05em;
+  height: 1.05em;
+  border: 0;
+  background: var(--blossom-pink) center / contain no-repeat;
+}
+[data-theme='sakura'] .vn-show-box { background: rgba(255, 255, 255, 0.9); border-radius: 999px; border-color: #f2c2d1; }
+[data-theme='sakura'] .vn-backlog { background: rgba(92, 54, 76, 0.25); }
+[data-theme='sakura'] .vn-backlog-panel {
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 0 0 2.5px #f3b2c6, 0 0 0 6px rgba(255, 255, 255, 0.85), 0 20px 60px rgba(120, 60, 90, 0.25);
+}
+[data-theme='sakura'] .vn-log-name { font-family: var(--heading-font); }
+[data-theme='sakura'] .vn-log-entry.current { background: #fdeaf1; box-shadow: inset 3px 0 0 var(--accent); }
+
+/* ------------------------------------------------------------- theme picker preview */
+.swatch-sakura {
+  background:
+    radial-gradient(circle at 92% 12%, #f7b6ca 0 5px, transparent 6px),
+    radial-gradient(circle at 80% 22%, #f9c9d7 0 3px, transparent 4px),
+    linear-gradient(180deg, #e9f2fb, #fbeef3);
+}
+.swatch-sakura i { background: #fffafb; box-shadow: inset -2px 0 0 #f6d4df; }
+.swatch-sakura b { background: #fff; height: 0.55rem; box-shadow: 0 0 0 1.5px #f3b2c6; border-radius: 4px; }
+.swatch-sakura b:nth-of-type(1) { background: #e0719a; box-shadow: none; height: 0.35rem; top: 0.45rem; width: 20%; border-radius: 99px; }
+.swatch-sakura b:nth-of-type(2) { opacity: 1; top: 1.05rem; height: 0.8rem; width: 50%; }
+.swatch-sakura b:nth-of-type(3) { left: auto; right: 10%; top: 2.2rem; width: 30%; background: #fffdf7; box-shadow: 0 0 0 1.5px #b9d4ee; }
