@@ -22,3 +22,10 @@ win:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
+linux:
+  # AppImage: one file that runs on most Linux systems without installing, and
+  # the format electron-updater can update in place.
+  target:
+    - AppImage
+  category: Game
+  synopsis: Roleplay stories with a narrator and a world that remembers

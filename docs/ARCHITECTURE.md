@@ -1721,7 +1721,8 @@ The downloadable version is built by GitHub, not on anyone's PC: publishing a re
 runs the tests, sets the version from the tag (a tag that isn't a version number stops it), builds
 with `WK_RELEASE=1` and attaches `Worldkeeper-Setup-<version>.exe`, its `.blockmap`, `latest.yml`
 and `docs/Worldkeeper-Guide.pdf` to the release. It can also be run by hand (Actions → Release →
-Run workflow) for an existing release's tag.
+Run workflow) for an existing release's tag. A second job does the same on Linux and attaches
+`Worldkeeper-<version>.AppImage` with `latest-linux.yml` (electron-updater updates an AppImage in place).
 
 `WK_RELEASE=1` bakes `__BUILD_CHANNEL__ = 'release'` into the app (`electron.vite.config.mts`), and
 the workflow passes the repository as electron-builder's publish setting, which writes

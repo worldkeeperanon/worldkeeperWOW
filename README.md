@@ -20,6 +20,10 @@ New here? The **[illustrated guide](docs/Worldkeeper-Guide.pdf)** walks you thro
 
 Needs Windows 10 or 11 (64-bit).
 
+**On Linux:** download `Worldkeeper-<version>.AppImage` from the same page, make it runnable
+(`chmod +x Worldkeeper-*.AppImage`, or right-click → Properties → "Allow executing as program")
+and double-click it. It updates itself the same way.
+
 ## What it does
 
 - **Universes**: each world is its own project with its own database, so stories never bleed
