@@ -100,7 +100,9 @@ export class Updater {
     if (built && built === latest && !modified)
       return { upToDate: true, latestCommit: latest, changes: [], unknownBase: false, modifiedBuild: false }
 
-    const known = built !== '' && (await this.options.runner.run('git', ['cat-file', '-e', `${built}^{commit}`], folder)).code === 0
+    // No "^{commit}" here: on Windows commands run through cmd.exe, which eats the ^.
+    const kind = built === '' ? null : await this.options.runner.run('git', ['cat-file', '-t', built], folder)
+    const known = kind !== null && kind.code === 0 && kind.output.trim() === 'commit'
     const range = known ? [`${built}..origin/${BRANCH}`] : ['-n', '15', `origin/${BRANCH}`]
     const log = await this.git(folder, ['log', '--no-merges', '--format=%h%x09%cI%x09%s', ...range])
     const changes: UpdateChange[] = log

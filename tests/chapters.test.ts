@@ -248,7 +248,7 @@ describe('export with chapters', () => {
     ])
     const file = join(root, 't.zip')
     writeFileSync(file, zip)
-    const out = execFileSync('python3', ['-c', 'import sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);print(z.testzip());print(z.read("dir/a.txt").decode()[:11])', file]).toString()
+    const out = execFileSync('python3', ['-c', 'import sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);print(z.testzip());print(z.read("dir/a.txt").decode()[:11])', file]).toString().replace(/\r\n/g, '\n')
     expect(out).toBe('None\nHello world\n')
     expect(crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926)
   })
@@ -270,7 +270,7 @@ for n in names:
 print(sorted(n for n in names if n.startswith('OEBPS/part') or n.startswith('OEBPS/images')))
 print('Chapter Two' in z.read('OEBPS/part-002.xhtml').decode(), 'images/cg-1.png' in z.read('OEBPS/part-002.xhtml').decode())
 `
-    const out = execFileSync('python3', ['-c', script, file]).toString().trim().split('\n')
+    const out = execFileSync('python3', ['-c', script, file]).toString().replace(/\r\n/g, '\n').trim().split('\n')
     expect(out[0]).toBe('mimetype 0')
     expect(out[1]).toBe("['OEBPS/images/cg-1.png', 'OEBPS/images/portrait-1.png', 'OEBPS/part-001.xhtml', 'OEBPS/part-002.xhtml']")
     expect(out[2]).toBe('True True')

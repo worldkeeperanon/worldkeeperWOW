@@ -21,6 +21,10 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
+      # Keep line endings as they are in the repository: the tests make small git
+      # folders of their own and compare text, which Windows' automatic CRLF
+      # conversion would change.
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
