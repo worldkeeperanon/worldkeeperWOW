@@ -20,6 +20,7 @@ interface SettingsProps {
 
 export function SettingsScreen({ onSaved, notify }: SettingsProps) {
   const [settings, setSettings] = useState<AppSettings | null>(null)
+  const [stored, setStored] = useState<AppSettings | null>(null) // as last saved, to tell when something changed
   const [info, setInfo] = useState<AppInfo | null>(null)
   const [apiKey, setApiKey] = useState('') // only sent when the user types a new one
   const [novelaiToken, setNovelaiToken] = useState('') // the same for the NovelAI token
@@ -27,13 +28,23 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
   const [testResult, setTestResult] = useState<ConnectionTestResult | null>(null)
 
   useEffect(() => {
-    void call(api.getSettings()).then(setSettings)
+    void call(api.getSettings()).then((s) => {
+      setSettings(s)
+      setStored(s)
+    })
     void call(api.appInfo()).then(setInfo)
   }, [])
 
   if (!settings) return <div className="screen" />
 
   const update = (patch: (s: AppSettings) => AppSettings) => setSettings((s) => (s ? patch(s) : s))
+  // For the few things that save themselves right away: updates the form and the saved copy together,
+  // so other edits that are still waiting for Save changes are kept.
+  const updateSaved = (patch: (s: AppSettings) => AppSettings) => {
+    update(patch)
+    setStored((s) => (s ? patch(s) : s))
+  }
+  const changed = apiKey !== '' || novelaiToken.trim() !== '' || JSON.stringify(settings) !== JSON.stringify(stored)
 
   const save = async () => {
     try {
@@ -78,6 +89,7 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
         })
       )
       setSettings(saved)
+      setStored(saved)
       setApiKey('')
       setNovelaiToken('')
       onSaved(saved)
@@ -92,6 +104,7 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
     update((s) => ({ ...s, interface: { ...s.interface, theme } }))
     try {
       const saved = await call(api.saveSettings({ interface: { theme } }))
+      updateSaved((s) => ({ ...s, interface: { ...s.interface, theme } }))
       onSaved(saved)
     } catch (error) {
       notify((error as Error).message, 'error')
@@ -100,7 +113,7 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
 
   const removeKey = async () => {
     const saved = await call(api.saveSettings({ ai: { apiKey: null } }))
-    setSettings(saved)
+    updateSaved((s) => ({ ...s, ai: { ...s.ai, hasApiKey: saved.ai.hasApiKey } }))
     notify('API key removed.')
   }
 
@@ -122,11 +135,6 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
         <div>
           <h1>Settings</h1>
           <p className="muted">App-wide preferences. Universe data is never stored here.</p>
-        </div>
-        <div className="header-actions">
-          <button className="button primary" onClick={save}>
-            Save changes
-          </button>
         </div>
       </header>
 
@@ -577,7 +585,7 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
         onRemoveToken={async () => {
           try {
             const saved = await call(api.saveSettings({ novelai: { token: null } }))
-            setSettings(saved)
+            updateSaved((s) => ({ ...s, novelai: { ...s.novelai, hasToken: saved.novelai.hasToken } }))
             setNovelaiToken('')
             notify('NovelAI token removed.')
           } catch (error) {
@@ -602,6 +610,13 @@ export function SettingsScreen({ onSaved, notify }: SettingsProps) {
           <FolderOpen size={15} /> Open in File Explorer
         </button>
       </section>
+
+      <div className={`savebar ${changed ? 'changed' : ''}`}>
+        <span className="muted small">{changed ? 'You have unsaved changes.' : 'All changes saved.'}</span>
+        <button className="button primary" onClick={() => void save()} disabled={!changed}>
+          Save changes
+        </button>
+      </div>
     </div>
   )
 }

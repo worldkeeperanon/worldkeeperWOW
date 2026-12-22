@@ -302,6 +302,19 @@ input[type='checkbox'] { accent-color: var(--accent); width: 1rem; height: 1rem;
   padding: 0.85rem 1.25rem; border-top: 1px solid var(--border);
 }
 
+/* ------------------------------------------------------- save bar */
+/* Stays at the bottom of the window while the page scrolls (Settings, Narrator). */
+.savebar {
+  position: sticky; bottom: 0;
+  display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem;
+  margin: 0 -0.25rem; padding: 0.75rem 0.25rem 1.25rem;
+  background: linear-gradient(transparent, var(--bg) 35%);
+}
+.savebar > .muted { margin-right: auto; }
+.savebar.changed > .muted { color: var(--warning); }
+/* Messages pop up above the bar, so they never cover its button. */
+body:has(.savebar) .toasts { bottom: 4.5rem; }
+
 /* ------------------------------------------------------------- toasts */
 .toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 200; display: flex; flex-direction: column; gap: 0.5rem; }
 .toast {

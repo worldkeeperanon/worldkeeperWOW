@@ -82,16 +82,6 @@
   border-radius: 999px;
 }
 
-/* ------------------------------------------------------- save bar */
-.narrator-savebar {
-  position: sticky; bottom: 0;
-  display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem;
-  margin: 0 -0.25rem; padding: 0.75rem 0.25rem 1.25rem;
-  background: linear-gradient(transparent, var(--bg) 35%);
-}
-.narrator-savebar > .muted { margin-right: auto; }
-.narrator-savebar.changed > .muted { color: var(--warning); }
-
 /* ------------------------------------------------------- themes */
 [data-theme='cursed'] .preset-card { background: #120d0c; border-color: #3a2b27; }
 [data-theme='cursed'] .preset-card:hover { border-color: #7a5248; background: #1b1312; }

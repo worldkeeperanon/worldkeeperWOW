@@ -379,7 +379,7 @@ export function NarratorScreen({ notify }: { notify: Notify }) {
         </section>
       )}
 
-      <div className={`narrator-savebar ${changed ? 'changed' : ''}`}>
+      <div className={`savebar ${changed ? 'changed' : ''}`}>
         <span className="muted small">{changed ? 'You have unsaved changes.' : 'All changes saved.'}</span>
         {changed && (
           <button
